@@ -1,0 +1,27 @@
+{
+  "step_file": "../simulation_references/pdms_master_mold.step",
+  "delivery_config": "delivery_config.json",
+  "geometry": {
+    "wetted_depth_um": 350.0,
+    "backing_thickness_um": 200.0,
+    "dermis_path_um": 300.0,
+    "needle_cells": 36,
+    "backing_cells": 8,
+    "dermis_cells": 5,
+    "electrode_radius_mm": null
+  },
+  "mechanics": {
+    "young_modulus_dry_pa": 50000.0,
+    "young_modulus_wet_pa": 50000.0,
+    "swelling_strain_at_saturation": 0.00035,
+    "backing_closure_m": 1.5e-7,
+    "dermis_young_modulus_pa": 100000.0,
+    "dermis_poisson_ratio": 0.45
+  },
+  "run": {
+    "inlet_levodopa_uM": 10.0,
+    "duration_s": 14400.0,
+    "step_s": 5.0,
+    "sample_s": 10.0
+  }
+}

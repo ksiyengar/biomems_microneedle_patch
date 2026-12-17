@@ -1,0 +1,78 @@
+1|One reading leaves a question|20|Look up after the question. Give the room a moment to think.
+Imagine a blood test shows a medicine level of five units. Is it going up or coming down? One reading can’t tell us. We’re Dylan, Ashley and Kasturirangan, and that’s the puzzle behind our patch.
+2|Why timing matters|50|Point to one panel. Follow the red squares and then the blue line.
+Levodopa is a medicine people take for Parkinson’s disease. Its effect can change between doses. If someone says, “I felt better this morning, but by lunch I felt different,” it would help to know what their medicine level was doing.
+These are real readings from a published study. Each little graph follows one person. Across the bottom is time in hours. Higher up means more medicine. Red shows the blood tests. Blue shows the skin sensor. Gray tracks movement separately. The red and blue peaks were about ten to forty minutes apart. That gap matters when we design our own sensor.
+3|Where should the sensor sit|45|Point to the coated needles. Trace the extra path the drug would take through gel.
+One way to measure the medicine is to put a sensor right on the tiny needles that go into the skin. That gives the medicine a short trip.
+What if we put a flat sensor behind the needles instead? We could make and test that flat part separately. That might make the patch easier to build. The catch is that the medicine has farther to travel. How much time and signal would we lose?
+4|What the earlier studies tell us|60|Follow the rows in order. Leave the full paper titles for questions.
+Goud’s team put sensors on tiny needles and detected levodopa in a material that acts like skin. Reynoso’s team followed five people with Parkinson’s. We just saw four of their graphs.
+Park’s team tried gel needles. After three minutes in pig skin, the gel had collected enough medicine to detect it. Zheng’s team showed that a separate sensor could test fluid collected by gel needles for a different purpose.
+Then Chew’s team found a trade-off. Hardening the gel could help it hold its shape, but it could also reduce how much fluid it absorbed. So how do we get both jobs done with one patch?
+5|The proposed patch|55|Start at the skin in the diagram. Move up through a needle and the backing to the electrode.
+Picture a tiny sponge with thirty-seven points. When it’s dry, those points need to be firm enough to enter the skin. Once they’re in, the gel takes up water from the fluid around the cells. Levodopa can then travel through the wet needles and the thin sheet that joins them. We call that sheet the backing.
+At the top is the flat sensor. We want to know how soon it gives a useful reading and, just as importantly, whether that reading comes back down when the medicine level falls.
+6|How the patch takes up fluid|30|After this line, play the 20-second clip with sound. Let the narration finish.
+Watch where the tips go and where the sensor stays. This animation shows how we picture the patch working.
+7|The words on the slides|25|Point to µm and µM. Say “micrometers” and “micromolar” out loud.
+The fluid between skin cells has a long name, interstitial fluid. We’ll call it skin fluid. A hydrogel is a material that holds water. One small detail will help with the numbers. Micrometers tell us how long something is. Micromolar tells us how much medicine is in the fluid.
+8|Four questions for four models|45|Move down the four rows. Say the question before the model number.
+We split the problem into four questions. Will a dry needle bend when we press on it? That’s model one. How quickly does the gel soak up water? That’s model two.
+Once it’s wet, how quickly can the medicine get through? That’s model three. Finally, how does the sensor turn that medicine into an electrical reading? That’s model four. The last three work together. Water lets the drug move, and the drug makes the sensor respond.
+9|A dry start and a wet test|30|Point left, then right. Hand over to Ashley at 6:00.
+On the left, we start dry and hold the medicine level steady. We time how long the signal takes to reach halfway. On the right, the gel is already wet. We raise and lower the level twice to see whether the sensor keeps up. Ashley will show how we modeled both tests.
+10|Making the original pattern|40|Point to the silicon tips in the photos. These are published examples.
+Imagine making a tray for very small ice cubes. First we need an original shape to press into the tray. For our patch, we’d use light to mark the positions of the needles on silicon. We’d then remove the silicon around those spots, leaving tiny posts. A liquid then eats away a little more material to sharpen the tips.
+We’d check for uneven tips. Any flaw here could show up in every copy.
+11|Choosing a gel recipe|45|Follow the casting steps. Point to the two exposure times.
+We’d pour soft silicone over that pattern and peel it away. Now we have a mold with tiny holes to fill with gel.
+The gel starts with hyaluronic acid, or H A. A modified form, called Me H A, lets us link the strands with ultraviolet light. More links can make the gel firmer while making it harder for fluid to get through.
+We’d compare four recipes, two backing thicknesses and two exposure times. With three repeats, that’s forty-eight patches for each needle shape.
+12|Reading the machine drawing|50|Point to Master, Baseline and Candidate in sequence. Use the height row first.
+Here’s an easy detail to miss. The drawing on the left shows the tool we use to make a mold. The other two columns describe the patches we simulated.
+All three have thirty-seven positions in seven rows. The posts on the tool are one millimeter tall. Our starting patch has needles six tenths of a millimeter tall. In the new design we shorten them to half a millimeter and make the tips twice as wide.
+That lets us ask whether a shorter, wider tip can stand up to the push needed to put it in.
+13|M1 and the force a needle can take|55|Point to 50 mN, then 112.02 mN and 2.24 in the last row.
+Think about pressing a drinking straw straight down on a table. If you press hard enough, the straw bows sideways. Engineers call that buckling.
+Model one estimates the push that would make a needle buckle. We divide that by the push we expect to apply. We chose a goal of two, meaning the needle should take twice the expected push.
+In the bottom row, we assume a push of fifty units of force, called millinewtons. The model predicts bending at about one hundred and twelve. That gives us two point two four. We still need to test how hard it is to insert that wider tip.
+14|M2 and M3 follow water and medicine|70|Use the left equation for water and the right for the drug. Finish at the bottom line.
+Think of food coloring in still water. Even without stirring, the color slowly spreads. We call that diffusion.
+Fick’s second law lets us calculate how much is in each place as time passes. Model two asks how wet each part of the gel is. Zero means dry and one means fully wet. Model three asks how much levodopa is there. As the gel fills with water, the drug can move more easily.
+In Python, we split the patch into tiny pieces and update each piece every five seconds. D tells us how easily the medicine spreads. In a uniform gel, doubling the distance can make the trip take about four times as long. That’s why we paid so much attention to the thickness of the backing.
+15|M4 turns the medicine into a reading|65|Point to the upper equation for binding and the lower equation for current.
+Now the medicine has reached the sensor. How do we count something we can’t see?
+On the sensor is an enzyme called tyrosinase. Think of it as a row of tiny workstations. Each one can hold a molecule of levodopa. The molecule can leave, or the enzyme can turn it into a different chemical. Either way, the spot opens up again. The first equation keeps track of how many spots are busy.
+The electrode transfers electrons to the chemical the enzyme makes. Moving electric charge is what we call current. The second equation adds up those tiny contributions across the sensor. If some spots stay busy after the drug level drops, the signal can take time to fall.
+16|The two changes we put into the test|30|Trace the shared first peak and the two different second peaks.
+We chose these curves as the input. Time runs across in minutes. Moving up means more drug in the skin fluid. Both tests reach ten micromolar at minute thirty. At minute one hundred and ten, one peaks at ten again and the other reaches only two. Can the patch pick up that smaller rise?
+17|The first reading from a dry patch|35|Trace the halfway line to each crossing. Hand over at 12:30.
+Back to the dry patch. Models two through four give us these curves. Across is time since we put it on. Up is the share of each patch’s own final signal. Follow the halfway line. The thin backing gets there in about twelve minutes. The thick one takes almost twenty-five. Kasturirangan will show what happens once the patch is wet.
+18|The cost of moving the sensor|50|Point to the purple peak first. Then point to the lower teal peak to its right.
+Let’s put the same rise in medicine in front of two sensors. The purple one sits on the needles. The teal one sits behind the gel. Models three and four predict both readings.
+Across the bottom is time in minutes. The height is electrical current, so taller means a stronger signal. Look at that first teal peak. It’s only about twenty-two percent as tall as the purple one, and it comes more than five minutes later. After the second rise, it takes almost thirteen minutes to settle. Our first design missed both timing goals.
+19|Which changes helped|50|Read across the 500 µm row from 11.39 to 9.86. Then indicate the five teal cells.
+We tried sixteen combinations. Pick a row to choose a needle length. Move to the right to let the drug spread more easily. Each number tells us how many minutes the signal takes to settle after the second pulse ends.
+We wanted the peak within five minutes of the direct sensor and recovery within ten minutes. Five designs passed both timing tests. Then we checked strength with model one. All sixteen fell short with the narrow tip. That’s why we tried a wider one.
+20|What the new design achieved|65|Pause on this slide. Point to the candidate column and then the goals.
+Here’s the design we’d test first. We shortened the needle, widened the tip and assumed the drug could spread twice as easily through the gel. We still have to find a gel that can do that.
+Read down the new design’s column. Model one gives a strength margin of two point two four. It takes about nine minutes to absorb half the water and six to reach half the final signal. The sensor can respond while the gel is still filling.
+When the patch is wet, its peak comes about three minutes and forty seconds after the direct sensor’s peak. It keeps thirty-eight percent of that sensor’s signal. So the new design is faster, but the signal is still weaker.
+21|Can we see the smaller rise|45|Trace the dashed input down to zero. Point to the solid line at minute 80, then the dip.
+Remember the question we opened with? Here’s why one reading can fool us. Time runs across the bottom. Each line’s first peak counts as one hundred percent. The dashed line is the medicine level. The solid line is the predicted current.
+At minute eighty, the drug level has been at zero for five minutes, but eighteen percent of the first signal is still there. Now watch the solid line dip and rise again. That change is how we spot the smaller second pulse.
+22|Why twelve seconds matter|45|Return to the two equal pulses. Point to 9.81, then 11.86 minutes.
+Here we return to two equal pulses. We start the recovery clock when the second pulse ends. We stop when the signal falls to a tenth of its second peak and stays that low.
+Our goal was ten minutes. The model gives nine minutes and forty-eight seconds. That leaves just twelve seconds to spare. When we make the enzyme slower to clear, recovery takes nearly twelve minutes. So measuring how fast the enzyme resets could change our decision about this design.
+23|Checking the calculation|35|Emphasize seconds. Point to the nearly overlapping marks and the drop at 60 seconds.
+Can we trust the math? We checked the enzyme by itself. Across is time in seconds. Up is the percentage of enzyme sites holding drug. We timed how long it took to fill three out of ten sites. The formula and the computer agreed within about three hundredths of a second. That checks the calculation. A real patch still needs a real test.
+24|The experiment we would run|40|Point to the last row and the low signal estimate beneath it.
+We’d measure insertion force and how easily the medicine crosses each gel recipe. Then we’d pump fluid through a soft material that mimics skin. We’d send one large pulse and one smaller pulse through it, then compare the drug level near the tips with the sensor reading.
+We’d also run a blank, meaning fluid with no drug. If that reading jumps around too much, the smallest signal could disappear in the noise.
+25|The final video|25|With sound on, play the closing excerpt from 1:13 to 1:36. Let the clip speak.
+Watch the second rise.
+26|What we learned|30|Look at the audience. Return to the opening question.
+One reading couldn’t tell us whether the medicine level was falling. A series of readings from our simulated patch could, with a delay. Shorter needles and a thin backing helped. The next question is whether a real gel can stay strong enough for insertion and still let the sensor recover within ten minutes.
+27|Questions|5|Stop on this slide. Leave the references and backup slides for questions.
+Thank you. What questions do you have for us?

@@ -1,0 +1,150 @@
+1
+00:00:00,418 --> 00:00:02,730
+Can a wearable patch track levodopa
+
+2
+00:00:02,746 --> 00:00:06,612
+as it rises and falls between
+doses for Parkinson’s disease?
+
+3
+00:00:07,377 --> 00:00:11,298
+Thirty-seven hydrogel needles
+collect fluid beneath the skin.
+
+4
+00:00:11,314 --> 00:00:14,473
+A separate flat sensor
+could simplify fabrication.
+
+5
+00:00:15,860 --> 00:00:17,652
+In this concept, the patch sits
+
+6
+00:00:17,668 --> 00:00:20,589
+flat against the skin,
+with the gel tips underneath
+
+7
+00:00:20,605 --> 00:00:21,832
+and the sensor on top.
+
+8
+00:00:23,615 --> 00:00:25,465
+We assume three hundred fifty
+
+9
+00:00:25,481 --> 00:00:26,959
+micrometers of contact.
+
+10
+00:00:26,975 --> 00:00:30,194
+The tips absorb water from
+interstitial fluid first.
+
+11
+00:00:32,055 --> 00:00:33,758
+The first minute has passed.
+
+12
+00:00:33,774 --> 00:00:36,604
+Watch levodopa diffuse
+through the hydrated gel
+
+13
+00:00:36,620 --> 00:00:39,568
+and across the backing,
+toward the flat electrode.
+
+14
+00:00:41,743 --> 00:00:43,610
+An enzyme converts levodopa
+
+15
+00:00:43,626 --> 00:00:44,820
+into dopaquinone.
+
+16
+00:00:44,836 --> 00:00:48,987
+The flat electrode reduces this
+product, generating a current.
+
+17
+00:00:51,258 --> 00:00:52,708
+In the baseline simulation,
+
+18
+00:00:52,724 --> 00:00:55,274
+the flat sensor produced
+just twenty-two percent
+
+19
+00:00:55,290 --> 00:00:57,368
+of the peak current from coated needles.
+
+20
+00:00:59,524 --> 00:01:01,399
+With shorter needles, wider tips
+
+21
+00:01:01,415 --> 00:01:03,405
+and twice the assumed diffusivity,
+
+22
+00:01:03,421 --> 00:01:05,984
+the flat sensor reached
+thirty-eight percent
+
+23
+00:01:06,000 --> 00:01:07,301
+of its matched control.
+
+24
+00:01:08,529 --> 00:01:10,182
+In this design, current peaks
+
+25
+00:01:10,198 --> 00:01:12,295
+almost eleven minutes after the input.
+
+26
+00:01:13,850 --> 00:01:15,869
+At eighty minutes the input is zero,
+
+27
+00:01:15,885 --> 00:01:16,969
+but current remains.
+
+28
+00:01:18,503 --> 00:01:20,456
+The signal dips, then rises again
+
+29
+00:01:20,472 --> 00:01:22,193
+with the smaller second pulse.
+
+30
+00:01:23,726 --> 00:01:25,151
+After two equal pulses,
+
+31
+00:01:25,167 --> 00:01:26,832
+the model predicts recovery
+
+32
+00:01:26,848 --> 00:01:28,393
+in just under ten minutes.
+
+33
+00:01:29,642 --> 00:01:31,100
+The next test is whether
+
+34
+00:01:31,116 --> 00:01:33,931
+a two-to-one hydrogel
+blend delivers that speed
+
+35
+00:01:33,947 --> 00:01:35,346
+without losing strength.

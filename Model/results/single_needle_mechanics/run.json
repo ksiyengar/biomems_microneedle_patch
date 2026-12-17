@@ -1,0 +1,30 @@
+{
+  "cad_source": "../../simulation_references/pdms_master_mold.step",
+  "geometry": {
+    "height_um": 1000.0,
+    "base_diameter_um": 599.9999999999997,
+    "tip_diameter_um": 9.999999999999787,
+    "pitch_um": 899.9999999999999,
+    "post_count_in_master": 37,
+    "center_post_cad_volume_mm3": 0.09584475587326854,
+    "center_post_mesh_volume_mm3": 0.09486567849289546,
+    "nodes": 1322,
+    "tetrahedra": 4669
+  },
+  "parameters": {
+    "mesh_size_um": 75.0,
+    "duration_s": 300.0,
+    "step_s": 2.0,
+    "frames": 15,
+    "young_kpa": 50.0,
+    "poisson": 0.3,
+    "diffusivity_m2_s": 1e-10,
+    "swelling_strain": 0.00035,
+    "compression_um": 0.15
+  },
+  "boundary_conditions": {
+    "base": "fixed displacement, no solvent flux",
+    "tip": "prescribed axial displacement, free lateral displacement, no solvent flux",
+    "side": "traction free, saturated with solvent for t > 0"
+  }
+}

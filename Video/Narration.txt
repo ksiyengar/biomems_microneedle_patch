@@ -1,0 +1,27 @@
+Tracking levodopa
+
+00:00:00  Can a wearable patch track levodopa as it rises and falls between doses for Parkinson’s disease?
+
+00:00:07  Thirty-seven hydrogel needles collect fluid beneath the skin. A separate flat sensor could simplify fabrication.
+
+00:00:15  In this concept, the patch sits flat against the skin, with the gel tips underneath and the sensor on top.
+
+00:00:23  We assume three hundred fifty micrometers of contact. The tips absorb water from interstitial fluid first.
+
+00:00:32  The first minute has passed. Watch levodopa diffuse through the hydrated gel and across the backing, toward the flat electrode.
+
+00:00:41  An enzyme converts levodopa into dopaquinone. The flat electrode reduces this product, generating a current.
+
+00:00:51  In the baseline simulation, the flat sensor produced just twenty-two percent of the peak current from coated needles.
+
+00:00:59  With shorter needles, wider tips and twice the assumed diffusivity, the flat sensor reached thirty-eight percent of its matched control.
+
+00:01:08  In this design, current peaks almost eleven minutes after the input.
+
+00:01:13  At eighty minutes the input is zero, but current remains.
+
+00:01:18  The signal dips, then rises again with the smaller second pulse.
+
+00:01:23  After two equal pulses, the model predicts recovery in just under ten minutes.
+
+00:01:29  The next test is whether a two-to-one hydrogel blend delivers that speed without losing strength.

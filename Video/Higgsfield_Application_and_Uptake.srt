@@ -1,0 +1,19 @@
+1
+00:00:01,066 --> 00:00:04,359
+The patch places tiny hydrogel
+needles against the skin.
+
+2
+00:00:06,129 --> 00:00:08,985
+A flat sensor sits on
+top, outside the body.
+
+3
+00:00:10,775 --> 00:00:14,292
+The gel absorbs water from the
+surrounding interstitial fluid.
+
+4
+00:00:15,591 --> 00:00:19,078
+Levodopa can then diffuse through
+the gel toward the sensor.

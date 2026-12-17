@@ -1,0 +1,4 @@
+case,archive_case,change_peak_pct,change_lag_s,change_carryover_pp,change_recovery_s
+proposal_w350_direct_c10_qss,proposal_w350_direct,-1.1102230246251565e-14,0.0,1.7763568394002505e-15,1.7053025658242404e-12
+proposal_w350_planar_b100_c10_qss,proposal_w350_planar_b100,0.0,0.0,0.0,0.0
+proposal_w350_planar_b200_c10_qss,proposal_w350_planar_b200,2.220446049250313e-14,0.0,-3.552713678800501e-15,0.0

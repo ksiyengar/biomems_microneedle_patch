@@ -1,0 +1,123 @@
+1
+00:00:00,418 --> 00:00:02,730
+Can a wearable patch track levodopa
+
+2
+00:00:02,746 --> 00:00:06,612
+as it rises and falls between
+doses for Parkinson’s disease?
+
+3
+00:00:07,377 --> 00:00:11,298
+Thirty-seven hydrogel needles
+collect fluid beneath the skin.
+
+4
+00:00:11,314 --> 00:00:14,473
+A separate flat sensor
+could simplify fabrication.
+
+5
+00:00:15,900 --> 00:00:18,068
+Watch the central needles hydrate.
+
+6
+00:00:18,084 --> 00:00:22,250
+As the gel absorbs water, levodopa
+can diffuse through the needles
+
+7
+00:00:22,266 --> 00:00:23,872
+and across a thin backing.
+
+8
+00:00:25,743 --> 00:00:27,610
+An enzyme converts levodopa
+
+9
+00:00:27,626 --> 00:00:28,820
+into dopaquinone.
+
+10
+00:00:28,836 --> 00:00:32,987
+The flat electrode reduces this
+product, generating a current.
+
+11
+00:00:35,258 --> 00:00:36,708
+In the baseline simulation,
+
+12
+00:00:36,724 --> 00:00:39,274
+the flat sensor produced
+just twenty-two percent
+
+13
+00:00:39,290 --> 00:00:41,368
+of the peak current from coated needles.
+
+14
+00:00:43,524 --> 00:00:45,399
+With shorter needles, wider tips
+
+15
+00:00:45,415 --> 00:00:47,405
+and twice the assumed diffusivity,
+
+16
+00:00:47,421 --> 00:00:49,984
+the flat sensor reached
+thirty-eight percent
+
+17
+00:00:50,000 --> 00:00:51,301
+of its matched control.
+
+18
+00:00:52,529 --> 00:00:54,182
+In this design, current peaks
+
+19
+00:00:54,198 --> 00:00:56,295
+almost eleven minutes after the input.
+
+20
+00:00:57,850 --> 00:00:59,869
+At eighty minutes the input is zero,
+
+21
+00:00:59,885 --> 00:01:00,969
+but current remains.
+
+22
+00:01:02,503 --> 00:01:04,456
+The signal dips, then rises again
+
+23
+00:01:04,472 --> 00:01:06,193
+with the smaller second pulse.
+
+24
+00:01:07,726 --> 00:01:09,151
+After two equal pulses,
+
+25
+00:01:09,167 --> 00:01:10,832
+the model predicts recovery
+
+26
+00:01:10,848 --> 00:01:12,393
+in just under ten minutes.
+
+27
+00:01:13,642 --> 00:01:15,100
+The next test is whether
+
+28
+00:01:15,116 --> 00:01:17,931
+a two-to-one hydrogel
+blend delivers that speed
+
+29
+00:01:17,947 --> 00:01:19,346
+without losing strength.

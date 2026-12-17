@@ -1,0 +1,13 @@
+case_id,MeHA_dry_polymer_pct,HA_dry_polymer_pct,proposed_MeHA_mg_mL,proposed_HA_mg_mL,proposed_initiator_mg_mL,wavelength_nm,dose_label,nominal_backing_um,dose_mJ_cm2,hydrated_backing_um,wetting_delay_s,D_needle_m2_s,D_backing_m2_s,partition_needle,partition_backing,dry_modulus_MPa,failure_p05_array_N,insertion_p95_array_N,source_or_batch,status
+F01,100,0,50,0,0.5,365,A,100,,,,,,,,,,,,proposed
+F02,100,0,50,0,0.5,365,A,200,,,,,,,,,,,,proposed
+F03,100,0,50,0,0.5,365,B,100,,,,,,,,,,,,proposed
+F04,100,0,50,0,0.5,365,B,200,,,,,,,,,,,,proposed
+F05,80,20,40,10,0.5,365,A,100,,,,,,,,,,,,proposed
+F06,80,20,40,10,0.5,365,A,200,,,,,,,,,,,,proposed
+F07,80,20,40,10,0.5,365,B,100,,,,,,,,,,,,proposed
+F08,80,20,40,10,0.5,365,B,200,,,,,,,,,,,,proposed
+F09,60,40,30,20,0.5,365,A,100,,,,,,,,,,,,proposed
+F10,60,40,30,20,0.5,365,A,200,,,,,,,,,,,,proposed
+F11,60,40,30,20,0.5,365,B,100,,,,,,,,,,,,proposed
+F12,60,40,30,20,0.5,365,B,200,,,,,,,,,,,,proposed

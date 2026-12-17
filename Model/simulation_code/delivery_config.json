@@ -1,0 +1,36 @@
+{
+  "geometry": {
+    "needle_height_um": 1000.0,
+    "needle_base_diameter_um": 600.0,
+    "needle_tip_diameter_um": 10.0,
+    "wetted_depth_um": 350.0,
+    "backing_thickness_um": 200.0,
+    "backing_area_mm2": 0.81,
+    "dermis_path_um": 300.0,
+    "needle_cells": 36,
+    "backing_cells": 8,
+    "dermis_cells": 5
+  },
+  "transport": {
+    "water_diffusivity_m2_s": [8.72e-10, 2.3e-9, 8e-10],
+    "analyte_diffusivity_m2_s": [3e-10, 3e-10, 2e-10],
+    "water_capacity": [0.7, 0.8, 0.8],
+    "partition": [1.0, 0.8, 0.8],
+    "water_interface_velocity_m_s": null,
+    "analyte_interface_velocity_m_s": 2e-6,
+    "dry_fraction": 0.02,
+    "hydration_exponent": 2.0,
+    "kinetics": "enzyme",
+    "reaction_rate_m_s": 2e-5,
+    "enzyme_jmax_mol_m2_s": 4e-7,
+    "enzyme_km_mol_m3": 0.02,
+    "electrons": 2,
+    "faradaic_efficiency": 1.0
+  },
+  "run": {
+    "inlet_levodopa_uM": 10.0,
+    "duration_s": 7200.0,
+    "step_s": 5.0,
+    "sample_s": 10.0
+  }
+}

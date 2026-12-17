@@ -1,0 +1,74 @@
+{
+  "primary_cases": 24,
+  "refinement_cases": 3,
+  "archive_checks": 3,
+  "pulses_min": [
+    0,
+    30,
+    75,
+    80,
+    110,
+    155,
+    215
+  ],
+  "relative_inlet": [
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+  ],
+  "step_s": 5.0,
+  "trace_stride_s": 10,
+  "refinement_step_s": 2.5,
+  "transport": {
+    "water_diffusivity_m2_s": [
+      8.72e-10,
+      2.3e-09,
+      8e-10
+    ],
+    "analyte_diffusivity_m2_s": [
+      3e-10,
+      3e-10,
+      2e-10
+    ],
+    "water_capacity": [
+      0.7,
+      0.8,
+      0.8
+    ],
+    "partition": [
+      1.0,
+      0.8,
+      0.8
+    ],
+    "water_interface_velocity_m_s": null,
+    "analyte_interface_velocity_m_s": 2e-06,
+    "dry_fraction": 0.02,
+    "hydration_exponent": 2.0,
+    "kinetics": "enzyme",
+    "reaction_rate_m_s": 2e-05,
+    "enzyme_jmax_mol_m2_s": 4e-07,
+    "enzyme_km_mol_m3": 0.02,
+    "electrons": 2,
+    "faradaic_efficiency": 1.0
+  },
+  "mesh_defaults": {
+    "wetted_depth_um": 350.0,
+    "backing_thickness_um": 200.0,
+    "dermis_path_um": 300.0,
+    "needle_cells": 36,
+    "backing_cells": 8,
+    "dermis_cells": 5,
+    "electrode_radius_mm": null
+  },
+  "geometry": "37 positions rescaled from master STEP. Virtual 700 um pitch, 600 um height, 400 um base diameter, 10 um tip diameter, 350 um wetted depth. Master backing footprint retained.",
+  "condition": "Initially saturated. No initial levodopa in tissue, gel or enzyme. Input prescribed at remote dermis.",
+  "electrode": "Direct on the wetted faces with no gel uptake, or uniform partial planar coverage matching the active area. The half-cell film remains full-area. Catalytic flow alone gives current magnitude.",
+  "kinetics": "QSS has instantaneous equilibrium occupancy for plotting and no stored mass. For tau0>0, kon=1/(KM*tau0), koff=(1-alpha)/tau0, kcat=alpha/tau0, active site density=Jmax/kcat. These sensitivity cases preserve intrinsic steady response while varying site loading and kinetics together.",
+  "limitations": "One-pass conversion with no oxygen limitation, recycling, interferents, noise, blood delay or measured enzyme calibration. No dry start in this comparison.",
+  "metrics": "Peak lag from minute 30 or 110. Carryover uses current at minute 80 divided by first peak. Recovery starts at minute 155 and ends when current stays below 10% of second peak. Steady response comes from a separate constant donor solve.",
+  "verification": "Inventory of dissolved plus bound substrate and cumulative product balances cumulative net remote supply. Error is normalized by maximum net cumulative supply. QSS controls use archived location_cases.csv. Refinement halves dt at fixed spatial grid for 10 uM, tau0=60 s. Change means refined minus primary or primary minus archive."
+}

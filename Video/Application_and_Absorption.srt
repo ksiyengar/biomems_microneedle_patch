@@ -1,0 +1,39 @@
+1
+00:00:00,860 --> 00:00:02,652
+In this concept, the patch sits
+
+2
+00:00:02,668 --> 00:00:05,589
+flat against the skin,
+with the gel tips underneath
+
+3
+00:00:05,605 --> 00:00:06,832
+and the sensor on top.
+
+4
+00:00:08,615 --> 00:00:10,465
+We assume three hundred fifty
+
+5
+00:00:10,481 --> 00:00:11,959
+micrometers of contact.
+
+6
+00:00:11,975 --> 00:00:15,194
+The tips absorb water from
+interstitial fluid first.
+
+7
+00:00:17,055 --> 00:00:18,758
+The first minute has passed.
+
+8
+00:00:18,774 --> 00:00:21,604
+Watch levodopa diffuse
+through the hydrated gel
+
+9
+00:00:21,620 --> 00:00:24,568
+and across the backing,
+toward the flat electrode.

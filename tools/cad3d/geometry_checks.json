@@ -1,0 +1,142 @@
+{
+  "status": "PASS",
+  "gmsh_version": "4.15.2",
+  "original_step": "Model/simulation_references/pdms_master_mold.step",
+  "original_sha256": "535473448be9ad3ee3b8f98f4b889b157bd687d07c884fa58619f7e63fdc7a43",
+  "byte_identical_master": true,
+  "basis": "STEP world coordinates in mm. Base corner at (0,0,0). Plate into +X, -Z. Needles point along +Y.",
+  "scope": "BM-01 is the supplied positive tooling. BM-02 and BM-03 represent nominal gel geometry only.",
+  "design_sources": [
+    "simulation_code/simulate_array_enzyme.py",
+    "simulation_code/window.py",
+    "simulation_code/candidate.py",
+    "results/startup/cases.csv",
+    "results/candidate/startup.csv"
+  ],
+  "rows_along_negative_Z": [
+    3,
+    5,
+    7,
+    7,
+    7,
+    5,
+    3
+  ],
+  "dimensions_comparison_epsilon_mm": 1e-08,
+  "parts": [
+    {
+      "filename": "BM-01_Master.step",
+      "sha256": "535473448be9ad3ee3b8f98f4b889b157bd687d07c884fa58619f7e63fdc7a43",
+      "number_of_solids": 1,
+      "surface_counts": {
+        "Plane": 43,
+        "Cone": 37
+      },
+      "nominal_dimensions_mm": {
+        "width": 6.6,
+        "depth": 6.6,
+        "backing": 0.5,
+        "height": 1.0,
+        "base_diameter": 0.6,
+        "tip_diameter": 0.01,
+        "pitch": 0.9
+      },
+      "world_min_xyz_mm": [
+        0.0,
+        0.0,
+        -6.6
+      ],
+      "world_max_xyz_mm": [
+        6.6,
+        1.5,
+        0.0
+      ],
+      "backing_bottom_root_and_tip_y_mm": [
+        0.0,
+        0.5,
+        1.5
+      ],
+      "maximum_center_deviation_mm": 0.0,
+      "analytic_volume_mm3": 25.326255967310935,
+      "reimported_volume_mm3": 25.32625596731093,
+      "absolute_volume_difference_mm3": 3.552713678800501e-15,
+      "solver_geometry_readback": "PASS"
+    },
+    {
+      "filename": "BM-02_Baseline.step",
+      "sha256": "fdc41c8d70c44147ae1ccda31040d912d4e41292656951305f05f1e38d8cc047",
+      "number_of_solids": 1,
+      "surface_counts": {
+        "Plane": 43,
+        "Cone": 37
+      },
+      "nominal_dimensions_mm": {
+        "width": 6.6,
+        "depth": 6.6,
+        "backing": 0.1,
+        "height": 0.6,
+        "base_diameter": 0.4,
+        "tip_diameter": 0.01,
+        "pitch": 0.7
+      },
+      "world_min_xyz_mm": [
+        0.0,
+        0.0,
+        -6.6
+      ],
+      "world_max_xyz_mm": [
+        6.6,
+        0.7,
+        0.0
+      ],
+      "backing_bottom_root_and_tip_y_mm": [
+        0.0,
+        0.1,
+        0.7
+      ],
+      "maximum_center_deviation_mm": 6.280369834735101e-16,
+      "analytic_volume_mm3": 5.309740405740057,
+      "reimported_volume_mm3": 5.309740405741118,
+      "absolute_volume_difference_mm3": 1.0604850331219495e-12,
+      "solver_geometry_readback": "PASS"
+    },
+    {
+      "filename": "BM-03_Candidate.step",
+      "sha256": "4d8d10b94bf7b7de29db8094352cb2b42ff02705963d7fc9d33f29d41f523418",
+      "number_of_solids": 1,
+      "surface_counts": {
+        "Plane": 43,
+        "Cone": 37
+      },
+      "nominal_dimensions_mm": {
+        "width": 6.6,
+        "depth": 6.6,
+        "backing": 0.1,
+        "height": 0.5,
+        "base_diameter": 0.4,
+        "tip_diameter": 0.02,
+        "pitch": 0.7
+      },
+      "world_min_xyz_mm": [
+        0.0,
+        0.0,
+        -6.6
+      ],
+      "world_max_xyz_mm": [
+        6.6,
+        0.6,
+        0.0
+      ],
+      "backing_bottom_root_and_tip_y_mm": [
+        0.0,
+        0.1,
+        0.6
+      ],
+      "maximum_center_deviation_mm": 6.280369834735101e-16,
+      "analytic_volume_mm3": 5.1716098127494705,
+      "reimported_volume_mm3": 5.171609812749871,
+      "absolute_volume_difference_mm3": 4.005684672847565e-13,
+      "solver_geometry_readback": "PASS"
+    }
+  ]
+}

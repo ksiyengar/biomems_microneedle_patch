@@ -1,0 +1,8 @@
+file 'originals/part0.mp4'
+file 'part1.mp4'
+file 'prev80/part2.mp4'
+file 'part3.mp4'
+file 'part4.mp4'
+file 'part7.mp4'
+file '../data/candidate_pulses.mp4'
+file 'part6.mp4'

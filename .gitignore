@@ -1,0 +1,32 @@
+# Python environments, local dependencies, and compiled artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.so
+*.dylib
+*.o
+.pytest_cache/
+.mypy_cache/
+.cache/
+.mpl/
+.speech/
+node_modules/
+Video/array/render
+# Local credentials, editor state, OS metadata, and temporary build products
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.log
+*.tmp
+~$*
+.DS_Store
+._*
+.vscode/
+.idea/
+.build/
+.chart-data-*/
+*.zip
+*.bundle

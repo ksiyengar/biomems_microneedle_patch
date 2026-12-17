@@ -1,0 +1,21 @@
+@lru_cache(None)
+def tint():
+ x=np.arange(W);r=(1-np.cos(np.pi*np.clip((x-445)/710,0,1)))/2
+ return Image.fromarray(np.repeat((239-234*r).astype('uint8')[None,:],H,axis=0))
+def opener(s,im):
+ im=Image.composite(Image.new('RGB',(W,H),'#07192D'),im,tint())
+ ov=Image.new('RGBA',(W,H))
+ def caption(x,y,t,z,c,face,delay):
+  alpha=smooth((s-delay)/.7)
+  if alpha>0:label(ov,x,y+round((1-alpha)*18),t,z,(*rgb(c),round(255*alpha)),face)
+ caption(104,122,'BIOMEMS AND MICROFLUIDICS',29,mint,2,-1)
+ caption(94,341,'Tracking',138,white,0,-.42)
+ caption(96,488,'levodopa',138,white,0,-.26)
+ pct=smooth((s-.33)/.98)
+ if pct>0:link(ov,[(106,610),(106+round(138*pct),610)],mint,5)
+ caption(104,704,'Can a patch follow a rise and fall',44,white,5,.72)
+ caption(104,765,'in drug levels between doses?',44,white,5,.89)
+ caption(105,975,'AI concept visualization by Higgsfield',28,'#CEDCEA',5,-1)
+ im.paste(ov,mask=ov.getchannel('A'))
+ if s>6.68:im=Image.blend(im,base(),smooth((s-6.68)/.32))
+ return im

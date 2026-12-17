@@ -1,0 +1,72 @@
+{
+  "pulses_min": [
+    0,
+    30,
+    75,
+    80,
+    110,
+    155,
+    215
+  ],
+  "relative_inlet": [
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+  ],
+  "primary_cases": 24,
+  "numerical_controls": 2,
+  "step_s": 5,
+  "trace_stride_s": 10,
+  "control_step_s": 2.5,
+  "control_axial_resolution_factor": 2,
+  "base_geometry_before_sweep": {
+    "wetted_depth_um": 350.0,
+    "backing_thickness_um": 200.0,
+    "dermis_path_um": 300.0,
+    "needle_cells": 36,
+    "backing_cells": 8,
+    "dermis_cells": 5,
+    "electrode_radius_mm": null
+  },
+  "transport": {
+    "water_diffusivity_m2_s": [
+      8.72e-10,
+      2.3e-09,
+      8e-10
+    ],
+    "analyte_diffusivity_m2_s": [
+      3e-10,
+      3e-10,
+      2e-10
+    ],
+    "water_capacity": [
+      0.7,
+      0.8,
+      0.8
+    ],
+    "partition": [
+      1.0,
+      0.8,
+      0.8
+    ],
+    "water_interface_velocity_m_s": null,
+    "analyte_interface_velocity_m_s": 2e-06,
+    "dry_fraction": 0.02,
+    "hydration_exponent": 2.0,
+    "kinetics": "enzyme",
+    "reaction_rate_m_s": 2e-05,
+    "enzyme_jmax_mol_m2_s": 4e-07,
+    "enzyme_km_mol_m3": 0.02,
+    "electrons": 2,
+    "faradaic_efficiency": 1.0
+  },
+  "geometry": "Master from STEP. Proposal resizes post locations and frusta with fixed backing footprint and 10 um flat tips.",
+  "initial": "Prehydrated. Zero initial levodopa in tissue and gel. Remote dermal boundary follows both triangular pulses.",
+  "scope": "Finite volumes with effective one-pass enzyme kinetics and magnitude of Faradaic current. No blood model, binding, redox recycling, oxygen, noise or measured electrode calibration.",
+  "metric": "Peak lag from 30 or 110 min. Peak percentage uses own independent steady current at input peak. Carryover is current at minute 80 divided by first peak. Recovery is time after minute 155 to remain within 10% of second peak.",
+  "checks": "Compare transient solver to original implicit array solver on individual steps ending at minutes 30, 80, 155. Relative mass balance error normalized by maximum cumulative net supply."
+}

@@ -1,0 +1,28 @@
+{
+  "fixed_surface_tests": 36,
+  "finest_max_error_pct_steady": 0.2741996518837553,
+  "dilute_tests": 12,
+  "dilute_example_64cells": {
+    "tau0_s": 60,
+    "alpha": 0.5,
+    "cells": 64,
+    "dt_s": 5.0,
+    "Da": 53.33333333333333,
+    "T_s": 2133.333333333333,
+    "peak_uM": 0.001,
+    "analytical_gain_m_s": 3.6809815950920245e-07,
+    "numerical_gain_m_s": 3.680981555070214e-07,
+    "gain_error_pct": 1.0872591937882703e-06,
+    "analytical_centroid_lag_s": 487.5391956373551,
+    "numerical_centroid_lag_s": 487.58180702043,
+    "abs_error_s": 0.04261138307492729,
+    "relative_mass_error": 9.897252566140499e-14
+  },
+  "max_steady_relative_error": 4.8405723873656825e-14,
+  "fast_limit_tau0_s": 0.0001,
+  "fast_limit_max_relative_trace_change": 1.196910321909336e-07,
+  "blank_passed": true,
+  "refinement_runs": 12,
+  "max_abs_peak_change_pct": 0.1375949109721386,
+  "max_abs_lag_change_s": 2.500000000000284
+}

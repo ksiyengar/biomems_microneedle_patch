@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Microneedle simulation</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font: 16px/1.5 system-ui, sans-serif;
+      color: #edf1f4;
+      background: #11171c;
+      --surface: #192127;
+      --plot: #131b21;
+      --border: #34424c;
+      --secondary: #b3bec8;
+      --accent: #9de8cf;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 1280px; margin: auto; padding: clamp(16px, 3.8vw, 38px); }
+    h1, h2, p { margin: 0; }
+    h1 { font-size: clamp(26px, 5vw, 40px); font-weight: 650; letter-spacing: -.04em; }
+    h2 { font-size: 16px; font-weight: 650; }
+    .secondary { color: var(--secondary); font-size: 14px; }
+    .tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--border); margin-top: 16px; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    .tab { background: transparent; border: 0; border-bottom: 2px solid transparent; padding: 10px 14px; }
+    .tab[aria-pressed="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+    button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(254px, .43fr); gap: 16px; margin-top: 16px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; min-width: 0; }
+    .panel-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 18px; }
+    .plot { background: var(--plot); border-block: 1px solid var(--border); }
+    #field { display: block; width: 100%; height: clamp(310px, 47vh, 550px); }
+    #field.rotate { cursor: grab; touch-action: none; }
+    #field.rotate:active { cursor: grabbing; }
+    .legend { padding: 11px 18px 14px; }
+    .ramp { height: 9px; border-radius: 3px; margin-top: 8px; }
+    .ticks { position: relative; height: 21px; color: var(--secondary); font-size: 12px; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+    .ticks span:first-child { transform: none; }
+    .ticks span:last-child { transform: translateX(-100%); }
+    aside { display: grid; gap: 16px; align-content: start; }
+    .details { padding: 16px 18px; }
+    .details h2 { margin-bottom: 9px; }
+    dl { margin: 0; }
+    dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-block: 8px; border-bottom: 1px solid var(--border); }
+    dl div:last-child { border-bottom: 0; }
+    dt { color: var(--secondary); font-size: 14px; }
+    dd { margin: 0; font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .action { background: #242f38; border: 1px solid #46545f; border-radius: 7px; padding: 6px 13px; font-size: 14px; }
+    .action:hover { background: #303f4a; }
+    .action.primary { background: var(--accent); border-color: var(--accent); color: #10251d; min-width: 78px; font-weight: 650; }
+    .control { display: grid; gap: 4px; margin-top: 12px; }
+    .control label, .time-label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    output { color: var(--accent); font-weight: 650; font-variant-numeric: tabular-nums; }
+    input[type="range"] { width: 100%; margin: 5px 0; accent-color: var(--accent); }
+    select { font: inherit; color: inherit; background: #242f38; border: 1px solid #46545f; border-radius: 6px; padding: 6px; }
+    .time { margin-top: 16px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; padding: 13px 18px; }
+    #uptake-trend, #array-map { display: block; width: 100%; }
+    #uptake-trend { height: 148px; }
+    #array-map { height: 154px; }
+    .caption { margin-top: 15px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 720px) {
+      .layout { grid-template-columns: 1fr; }
+      aside { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+      #field { height: clamp(330px, 55vh, 440px); }
+      .tab { padding-inline: 9px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Microneedle simulation</h1>
+    <p id="geometry-label" class="secondary"></p>
+
+    <nav class="tabs" aria-label="Simulation fields">
+      <button id="stress-tab" class="tab" type="button" aria-pressed="true">Stress &amp; deformation</button>
+      <button id="absorption-tab" class="tab" type="button" aria-pressed="false">Absorption</button>
+    </nav>
+
+    <section class="panel time" aria-label="Playback controls">
+      <button id="play" class="action primary" type="button">Play</button>
+      <div>
+        <label for="frame" class="time-label">Simulation time <output id="time-value" for="frame"></output></label>
+        <input id="frame" type="range" min="0" value="0">
+      </div>
+    </section>
+
+    <div class="layout">
+      <section class="panel" aria-labelledby="field-title">
+        <div class="panel-heading">
+          <h2 id="field-title">Von Mises stress on the deformed mesh</h2>
+          <button id="reset-view" class="action" type="button">Reset rotation</button>
+        </div>
+        <div class="plot"><canvas id="field" role="img" aria-label="Stress and deformation of the center microneedle"></canvas></div>
+        <div class="legend">
+          <div id="legend-title" class="secondary">Von Mises stress (kPa)</div>
+          <div id="legend-ramp" class="ramp" aria-hidden="true"></div>
+          <div id="legend-ticks" class="ticks" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <aside>
+        <section id="stress-details" class="panel details" aria-labelledby="stress-title">
+          <h2 id="stress-title">Mechanical response</h2>
+          <dl>
+            <div><dt id="stress-metric">Peak von Mises stress</dt><dd id="peak-stress"></dd></div>
+            <div><dt>Maximum displacement</dt><dd id="max-displacement"></dd></div>
+            <div><dt>Tip reaction force</dt><dd id="tip-force"></dd></div>
+          </dl>
+          <div id="stress-component-control" class="control" hidden>
+            <label for="stress-component">Stress field</label>
+            <select id="stress-component">
+              <option value="stress">Von Mises stress</option>
+              <option value="axial">Signed axial stress (σzz)</option>
+            </select>
+          </div>
+          <div class="control">
+            <label for="exaggeration">Deformation scale <output id="scale-value" for="exaggeration">250×</output></label>
+            <input id="exaggeration" type="range" min="1" max="350" value="250">
+            <p class="secondary">Drag to rotate. The dashed outline shows the undeformed needle. Set the scale to 1× for physical displacement.</p>
+          </div>
+        </section>
+
+        <section id="uptake-details" class="panel details" aria-labelledby="uptake-title" hidden>
+          <h2 id="uptake-title">Mean hydration</h2>
+          <dl><div><dt>Percent of modeled saturation</dt><dd id="mean-hydration"></dd></div></dl>
+          <canvas id="uptake-trend" role="img" aria-label="Volume-averaged hydration over simulation time"></canvas>
+        </section>
+
+        <section id="array-details" class="panel details" aria-labelledby="array-title" hidden>
+          <h2 id="array-title">Needle array</h2>
+          <canvas id="array-map" role="img" aria-label="Top view of posts in the STEP master"></canvas>
+          <p id="array-note" class="secondary"></p>
+        </section>
+      </aside>
+    </div>
+
+    <p class="secondary caption">Single-needle model with illustrative hydrogel properties. Hydration is a fraction of saturation.</p>
+  </main>
+
+  <script id="simulation-data" type="application/json">__SIMULATION_JSON__</script>
+  <script>
+    'use strict';
+
+    const simulation = JSON.parse(document.getElementById('simulation-data').textContent);
+    const byId = (id) => document.getElementById(id);
+    const { points, faces, section, arrayCenters, geometry, frames } = simulation;
+    const colors = {
+      stress: ['#382f70', '#79358b', '#c84969', '#f97b4d', '#ffbd68', '#ffeba8'],
+      axial: ['#45aef7', '#2b609f', '#7a8794', '#bb5757', '#ffd197'],
+      absorption: ['#30144c', '#3f427f', '#287c8c', '#32ac83', '#92d369', '#f1e96d']
+    };
+    const labels = { main: '#edf1f4', quiet: '#aebdc9', grid: '#33424d', accent: '#9de8cf' };
+    const palette = Object.fromEntries(Object.entries(colors).map(([name, stops]) => [name, makePalette(stops)]));
+    const maximumStress = Math.max(...frames.map((frame) => frame.peakStress), 0.000001);
+    const hasAxial = frames.every((frame) => Array.isArray(frame.axialStress));
+    const maximumAxial = Math.max(...frames.map((frame) => Math.max(-frame.minAxialStress, frame.maxAxialStress)), 0.000001);
+    const stressComponent = byId('stress-component');
+    byId('stress-component-control').hidden = !hasAxial;
+    const initialAngle = { yaw: 0.32, pitch: -0.17 };
+    const selectedFrame = { stress: 0, absorption: Math.min(3, frames.length - 1) };
+    const field = byId('field');
+    const frameSlider = byId('frame');
+    const scaleSlider = byId('exaggeration');
+    let mode = 'stress';
+    let { yaw, pitch } = initialAngle;
+    let playback;
+    let drag;
+    let scheduled = false;
+    let sectionRaster;
+
+    byId('geometry-label').textContent = `Needle shape inferred from the mold master · ${geometry.height_um.toLocaleString()} µm height · ${Math.round(geometry.base_diameter_um)} µm base diameter`;
+    byId('array-note').textContent = `${arrayCenters.length} posts from the STEP master, colored by the representative center needle’s mean hydration.`;
+    frameSlider.max = frames.length - 1;
+
+    function makePalette(stops) {
+      const rgb = stops.map((hex) => hex.slice(1).match(/../g).map((channel) => parseInt(channel, 16)));
+      return Array.from({ length: 256 }, (_, i) => {
+        const position = i * (rgb.length - 1) / 255;
+        const low = Math.min(Math.floor(position), rgb.length - 2);
+        const blend = position - low;
+        return rgb[low].map((channel, j) => Math.round(channel + blend * (rgb[low + 1][j] - channel)));
+      });
+    }
+
+    function colorAt(value, fieldName) {
+      const index = Math.round(Math.max(0, Math.min(1, value)) * 255);
+      return palette[fieldName][index];
+    }
+
+    function rgb(color) {
+      return `rgb(${color.join(',')})`;
+    }
+
+    function prepareCanvas(canvas) {
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      const ratio = Math.min(devicePixelRatio || 1, 2);
+      const pixelWidth = Math.round(width * ratio);
+      const pixelHeight = Math.round(height * ratio);
+      if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+        canvas.width = pixelWidth;
+        canvas.height = pixelHeight;
+      }
+      const context = canvas.getContext('2d');
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      context.clearRect(0, 0, width, height);
+      context.font = '12px system-ui, sans-serif';
+      context.lineJoin = 'round';
+      return { context, width, height };
+    }
+
+    function path(context, vertices, close = false) {
+      context.beginPath();
+      vertices.forEach(([x, y], index) => {
+        if (index === 0) context.moveTo(x, y);
+        else context.lineTo(x, y);
+      });
+      if (close) context.closePath();
+    }
+
+    function outline(projected) {
+      const sorted = [...projected].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+      const cross = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+      function half(vertices) {
+        const hull = [];
+        for (const vertex of vertices) {
+          while (hull.length > 1 && cross(hull.at(-2), hull.at(-1), vertex) <= 0) hull.pop();
+          hull.push(vertex);
+        }
+        return hull.slice(0, -1);
+      }
+      return half(sorted).concat(half(sorted.reverse()));
+    }
+
+    function drawStress(frame) {
+      const { context, width, height } = prepareCanvas(field);
+      const scale = Math.min((height - 82) / geometry.height_um, (width - 76) / geometry.base_diameter_um);
+      const middle = geometry.height_um / 2;
+      const sineYaw = Math.sin(yaw);
+      const cosineYaw = Math.cos(yaw);
+      const sinePitch = Math.sin(pitch);
+      const cosinePitch = Math.cos(pitch);
+      const exaggeration = Number(scaleSlider.value);
+      const axial = hasAxial && stressComponent.value === 'axial';
+
+      function project([x, y, z]) {
+        const horizontal = x * cosineYaw + y * sineYaw;
+        const depth = -x * sineYaw + y * cosineYaw;
+        const vertical = (z - middle) * cosinePitch - depth * sinePitch;
+        return [width / 2 + scale * horizontal, height / 2 - scale * vertical,
+          depth * cosinePitch + (z - middle) * sinePitch];
+      }
+
+      const projected = points.map((point, index) => project(point.map((value, axis) => value + exaggeration * frame.displacement[index][axis])));
+      const order = faces.map(([a, b, c], index) => [index, projected[a][2] + projected[b][2] + projected[c][2]]);
+      order.sort((a, b) => a[1] - b[1]);
+      context.lineWidth = 0.65;
+      for (const [index] of order) {
+        const triangle = faces[index].map((vertex) => projected[vertex]);
+        const value = axial ? frame.axialStress[index] : frame.stress[index];
+        const colorPosition = axial
+          ? 0.5 + Math.sign(value) * (Math.abs(value) / maximumAxial) ** 0.42 / 2
+          : (value / maximumStress) ** 0.42;
+        const shade = rgb(colorAt(colorPosition, axial ? 'axial' : 'stress'));
+        context.fillStyle = context.strokeStyle = shade;
+        path(context, triangle, true);
+        context.fill();
+        context.stroke();
+      }
+
+      context.strokeStyle = '#eef4f6';
+      context.lineWidth = 1.15;
+      context.setLineDash([5, 5]);
+      path(context, outline(points.map(project)), true);
+      context.stroke();
+      context.setLineDash([]);
+
+      const bar = 200 * scale;
+      const base = height - 24;
+      context.strokeStyle = labels.quiet;
+      path(context, [[19, base - 4], [19, base], [19 + bar, base], [19 + bar, base - 4]]);
+      context.stroke();
+      context.fillStyle = labels.quiet;
+      context.textAlign = 'left';
+      context.fillText('200 µm', 19, base - 9);
+    }
+
+    function rasterizeSection(plotWidth, plotHeight, xLimit) {
+      const pixels = document.createElement('canvas');
+      pixels.width = Math.ceil(plotWidth);
+      pixels.height = Math.ceil(plotHeight);
+      const width = pixels.width;
+      const height = pixels.height;
+      const context = pixels.getContext('2d');
+      const lookup = new Int32Array(width * height).fill(-1);
+      const alpha = new Float32Array(lookup.length);
+      const beta = new Float32Array(lookup.length);
+      const coordinates = section.points.map(([y, z]) => [(y + xLimit) * width / (2 * xLimit), height * (1 - z / geometry.height_um)]);
+
+      section.faces.forEach(([a, b, c], cell) => {
+        const [ax, ay] = coordinates[a];
+        const [bx, by] = coordinates[b];
+        const [cx, cy] = coordinates[c];
+        const area = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy);
+        if (Math.abs(area) < 1e-10) return;
+        const minX = Math.max(0, Math.floor(Math.min(ax, bx, cx)));
+        const maxX = Math.min(width - 1, Math.ceil(Math.max(ax, bx, cx)));
+        const minY = Math.max(0, Math.floor(Math.min(ay, by, cy)));
+        const maxY = Math.min(height - 1, Math.ceil(Math.max(ay, by, cy)));
+
+        for (let y = minY; y <= maxY; y++) {
+          for (let x = minX; x <= maxX; x++) {
+            const dx = x + 0.5 - cx;
+            const dy = y + 0.5 - cy;
+            const w0 = ((by - cy) * dx + (cx - bx) * dy) / area;
+            const w1 = ((cy - ay) * dx + (ax - cx) * dy) / area;
+            if (w0 >= -1e-7 && w1 >= -1e-7 && w0 + w1 <= 1 + 1e-7) {
+              const index = y * width + x;
+              lookup[index] = cell;
+              alpha[index] = w0;
+              beta[index] = w1;
+            }
+          }
+        }
+      });
+
+      return { pixels, context, lookup, alpha, beta, image: context.createImageData(width, height) };
+    }
+
+    function drawAbsorption(frame) {
+      const { context, width, height } = prepareCanvas(field);
+      const xLimit = Math.ceil(geometry.base_diameter_um / 200) * 100;
+      const scale = Math.min((height - 76) / geometry.height_um, (width - 96) / (2 * xLimit));
+      const plotWidth = 2 * xLimit * scale;
+      const plotHeight = geometry.height_um * scale;
+      const left = (width - plotWidth + 31) / 2;
+      const top = (height - plotHeight - 32) / 2;
+      const bottom = top + plotHeight;
+
+      if (!sectionRaster || sectionRaster.pixels.width !== Math.ceil(plotWidth) || sectionRaster.pixels.height !== Math.ceil(plotHeight)) {
+        sectionRaster = rasterizeSection(plotWidth, plotHeight, xLimit);
+      }
+      const { pixels, lookup, alpha, beta, image } = sectionRaster;
+      for (let index = 0; index < lookup.length; index++) {
+        if (lookup[index] < 0) continue;
+        const [a, b, c] = section.faces[lookup[index]];
+        const hydration = alpha[index] * frame.hydration[a] + beta[index] * frame.hydration[b]
+          + (1 - alpha[index] - beta[index]) * frame.hydration[c];
+        const [red, green, blue] = colorAt(hydration, 'absorption');
+        const offset = 4 * index;
+        image.data[offset] = red;
+        image.data[offset + 1] = green;
+        image.data[offset + 2] = blue;
+        image.data[offset + 3] = 255;
+      }
+      sectionRaster.context.putImageData(image, 0, 0);
+
+      context.strokeStyle = labels.grid;
+      context.fillStyle = labels.quiet;
+      context.textAlign = 'right';
+      for (let i = 0; i <= 5; i++) {
+        const y = bottom - i * plotHeight / 5;
+        path(context, [[left - 4, y], [left + plotWidth, y]]);
+        context.stroke();
+        context.fillText(Math.round(i * geometry.height_um / 5), left - 9, y + 4);
+      }
+      context.drawImage(pixels, left, top, plotWidth, plotHeight);
+      context.textAlign = 'center';
+      for (const x of [-xLimit, 0, xLimit]) {
+        const position = left + (x + xLimit) * scale;
+        context.fillText(x, position, bottom + 17);
+      }
+      context.fillText('Lateral position (µm)', left + plotWidth / 2, bottom + 36);
+      context.save();
+      context.translate(left - 48, (top + bottom) / 2);
+      context.rotate(-Math.PI / 2);
+      context.fillText('Height (µm)', 0, 0);
+      context.restore();
+    }
+
+    function drawTrend(frame) {
+      const { context, width, height } = prepareCanvas(byId('uptake-trend'));
+      const left = 39, right = width - 13, top = 15, bottom = height - 23;
+      const duration = frames.at(-1).time || 1;
+      const x = (time) => left + time / duration * (right - left);
+      const y = (fraction) => bottom - fraction * (bottom - top);
+      context.textAlign = 'right';
+      context.fillStyle = labels.quiet;
+      context.strokeStyle = labels.grid;
+      for (const tick of [0, 0.5, 1]) {
+        path(context, [[left, y(tick)], [right, y(tick)]]);
+        context.stroke();
+        context.fillText(`${tick * 100}%`, left - 5, y(tick) + 4);
+      }
+      context.textAlign = 'center';
+      context.fillText('0 s', left, bottom + 17);
+      context.fillText(`${duration} s`, right - 10, bottom + 17);
+      context.strokeStyle = labels.accent;
+      context.lineWidth = 2;
+      path(context, frames.map(({ time, meanHydration }) => [x(time), y(meanHydration)]));
+      context.stroke();
+      context.fillStyle = labels.main;
+      context.beginPath();
+      context.arc(x(frame.time), y(frame.meanHydration), 4.2, 0, Math.PI * 2);
+      context.fill();
+    }
+
+    function drawArray(frame) {
+      if (!arrayCenters.length) return;
+      const { context, width, height } = prepareCanvas(byId('array-map'));
+      const extent = Math.max(...arrayCenters.map(([x, y]) => Math.max(Math.abs(x), Math.abs(y))));
+      const radius = geometry.base_diameter_um / 2;
+      const scale = Math.min(width, height) * 0.44 / (extent + radius);
+      context.fillStyle = rgb(colorAt(frame.meanHydration, 'absorption'));
+      for (const [x, y] of arrayCenters) {
+        context.beginPath();
+        context.arc(width / 2 + x * scale, height / 2 - y * scale, radius * scale, 0, Math.PI * 2);
+        context.fill();
+      }
+    }
+
+    function drawLegend() {
+      const isStress = mode === 'stress';
+      const axial = isStress && hasAxial && stressComponent.value === 'axial';
+      if (axial) {
+        byId('legend-title').textContent = 'Axial stress σzz (kPa) · compression −, tension + · nonlinear';
+      } else {
+        byId('legend-title').textContent = isStress ? 'Von Mises stress (kPa, nonlinear color scale)' : 'Local hydration (% of saturation)';
+      }
+      byId('legend-ramp').style.background = `linear-gradient(90deg, ${colors[axial ? 'axial' : mode].join(',')})`;
+      const ticks = [0, .25, .5, .75, 1].map((position) => {
+        const marker = document.createElement('span');
+        marker.style.left = `${position * 100}%`;
+        if (axial) {
+          const centered = 2 * position - 1;
+          marker.textContent = (maximumAxial * Math.sign(centered) * Math.abs(centered) ** (1 / 0.42)).toFixed(2);
+        } else {
+          marker.textContent = isStress ? (maximumStress * position ** (1 / 0.42)).toFixed(2) : `${position * 100}%`;
+        }
+        return marker;
+      });
+      byId('legend-ticks').replaceChildren(...ticks);
+    }
+
+    function render() {
+      const frame = frames[selectedFrame[mode]];
+      byId('time-value').textContent = `${frame.time} / ${frames.at(-1).time} s`;
+      frameSlider.setAttribute('aria-valuetext', `${frame.time} seconds`);
+      if (mode === 'stress') {
+        const axial = hasAxial && stressComponent.value === 'axial';
+        byId('stress-metric').textContent = axial ? 'Minimum axial stress' : 'Peak von Mises stress';
+        byId('peak-stress').textContent = `${(axial ? frame.minAxialStress : frame.peakStress).toFixed(3)} kPa`;
+        byId('max-displacement').textContent = `${frame.maxDisplacement.toFixed(3)} µm`;
+        byId('tip-force').textContent = `${(frame.tipForce * 1e6).toFixed(3)} µN`;
+        drawStress(frame);
+      } else {
+        byId('mean-hydration').textContent = `${(100 * frame.meanHydration).toFixed(1)}%`;
+        drawAbsorption(frame);
+        drawTrend(frame);
+        drawArray(frame);
+      }
+    }
+
+    function scheduleRender() {
+      if (scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(() => {
+        scheduled = false;
+        render();
+      });
+    }
+
+    function stopPlayback() {
+      clearInterval(playback);
+      playback = undefined;
+      byId('play').textContent = 'Play';
+    }
+
+    function chooseMode(next) {
+      if (mode !== next) stopPlayback();
+      mode = next;
+      const isStress = mode === 'stress';
+      byId('stress-tab').setAttribute('aria-pressed', String(isStress));
+      byId('absorption-tab').setAttribute('aria-pressed', String(!isStress));
+      byId('stress-details').hidden = !isStress;
+      byId('uptake-details').hidden = isStress;
+      byId('array-details').hidden = isStress || arrayCenters.length === 0;
+      byId('reset-view').hidden = !isStress;
+      byId('field-title').textContent = isStress ? 'Stress on the deformed mesh' : 'Fluid uptake through the needle cross-section';
+      field.setAttribute('aria-label', isStress ? 'Stress and deformation of the center microneedle' : 'Longitudinal hydration cross-section of the center microneedle');
+      field.classList.toggle('rotate', isStress);
+      frameSlider.value = selectedFrame[mode];
+      drawLegend();
+      render();
+    }
+
+    byId('stress-tab').addEventListener('click', () => chooseMode('stress'));
+    byId('absorption-tab').addEventListener('click', () => chooseMode('absorption'));
+    stressComponent.addEventListener('change', () => {
+      drawLegend();
+      scheduleRender();
+    });
+    frameSlider.addEventListener('input', () => {
+      stopPlayback();
+      selectedFrame[mode] = Number(frameSlider.value);
+      scheduleRender();
+    });
+    scaleSlider.addEventListener('input', () => {
+      byId('scale-value').textContent = `${scaleSlider.value}×`;
+      scheduleRender();
+    });
+    byId('play').addEventListener('click', () => {
+      if (playback !== undefined) {
+        stopPlayback();
+        return;
+      }
+      if (selectedFrame[mode] === frames.length - 1) {
+        selectedFrame[mode] = 0;
+        frameSlider.value = 0;
+        scheduleRender();
+      }
+      byId('play').textContent = 'Pause';
+      playback = setInterval(() => {
+        frameSlider.value = ++selectedFrame[mode];
+        scheduleRender();
+        if (selectedFrame[mode] >= frames.length - 1) stopPlayback();
+      }, 280);
+    });
+    byId('reset-view').addEventListener('click', () => {
+      ({ yaw, pitch } = initialAngle);
+      scheduleRender();
+    });
+    field.addEventListener('pointerdown', (event) => {
+      if (mode !== 'stress' || event.button !== 0) return;
+      drag = { x: event.clientX, y: event.clientY };
+      field.setPointerCapture(event.pointerId);
+    });
+    field.addEventListener('pointermove', (event) => {
+      if (!drag) return;
+      yaw += (event.clientX - drag.x) * 0.012;
+      pitch = Math.min(1.42, Math.max(-1.42, pitch + (event.clientY - drag.y) * 0.012));
+      drag = { x: event.clientX, y: event.clientY };
+      scheduleRender();
+    });
+    field.addEventListener('lostpointercapture', () => { drag = undefined; });
+    new ResizeObserver(scheduleRender).observe(field);
+    function showLinkedMode() {
+      chooseMode(window.location.hash === '#absorption' ? 'absorption' : 'stress');
+    }
+    window.addEventListener('hashchange', showLinkedMode);
+    showLinkedMode();
+  </script>
+</body>
+</html>

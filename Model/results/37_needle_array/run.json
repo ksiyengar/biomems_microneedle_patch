@@ -1,0 +1,183 @@
+{
+  "geometry": {
+    "cad_file": "../simulation_references/pdms_master_mold.step",
+    "post_count": 37,
+    "center_post_id": 19,
+    "edge_post_count": 16,
+    "nearest_pitch_mm": 0.9,
+    "needle_height_um": 1000.0,
+    "base_diameter_um_min_max": [
+      599.9999999999999,
+      599.9999999999999
+    ],
+    "tip_diameter_um_min_max": [
+      10.0,
+      10.0
+    ],
+    "shared_backing_area_mm2": 43.56,
+    "electrode_area_mm2": 43.56,
+    "electrode_tile_count": 49,
+    "wetted_area_mm2": 4.806625229093287,
+    "cells": {
+      "dermis": 882,
+      "needle": 1332,
+      "backing": 392
+    }
+  },
+  "geometry_settings": {
+    "wetted_depth_um": 350.0,
+    "backing_thickness_um": 200.0,
+    "dermis_path_um": 300.0,
+    "needle_cells": 36,
+    "backing_cells": 8,
+    "dermis_cells": 5,
+    "electrode_radius_mm": null
+  },
+  "run_settings": {
+    "inlet_levodopa_uM": 10.0,
+    "duration_s": 14400.0,
+    "step_s": 5.0,
+    "sample_s": 10.0
+  },
+  "transport_parameters": {
+    "water_diffusivity_m2_s": [
+      8.72e-10,
+      2.3e-09,
+      8e-10
+    ],
+    "analyte_diffusivity_m2_s": [
+      3e-10,
+      3e-10,
+      2e-10
+    ],
+    "water_capacity": [
+      0.7,
+      0.8,
+      0.8
+    ],
+    "partition": [
+      1.0,
+      0.8,
+      0.8
+    ],
+    "water_interface_velocity_m_s": null,
+    "analyte_interface_velocity_m_s": 2e-06,
+    "dry_fraction": 0.02,
+    "hydration_exponent": 2.0,
+    "kinetics": "enzyme",
+    "reaction_rate_m_s": 2e-05,
+    "enzyme_jmax_mol_m2_s": 4e-07,
+    "enzyme_km_mol_m3": 0.02,
+    "electrons": 2,
+    "faradaic_efficiency": 1.0
+  },
+  "mechanics_parameters": {
+    "young_modulus_dry_pa": 50000.0,
+    "young_modulus_wet_pa": 50000.0,
+    "swelling_strain_at_saturation": 0.00035,
+    "backing_closure_m": 1.5e-07,
+    "dermis_young_modulus_pa": 100000.0,
+    "dermis_poisson_ratio": 0.45
+  },
+  "results": {
+    "dry_t90_s": 7418.4988587848875,
+    "prehydrated_t90_s": 953.1541379337559,
+    "steady_current_nA": 1.0635820788953514,
+    "steady_sensitivity_nA_per_uM": 0.10635815794965509,
+    "dry_final_current_nA": 1.0532796232364834,
+    "dry_final_electrode_surface_nM": 6.267863516104242,
+    "dry_final_needle_hydration_fraction": 0.9947810158757436,
+    "dry_final_backing_hydration_fraction": 0.9924629467036726,
+    "dry_final_gel_water_uL": 9.73926824431951,
+    "center_stress_hydration_pearson_r": 0.9993833449700823,
+    "center_peak_compression_kPa_dry_final": [
+      0.14491294602286148,
+      0.48210074646463724
+    ],
+    "center_cap_compression_kPa_dry_final": [
+      0.37510158720532977,
+      1.2478992398873106
+    ],
+    "edge_mean_peak_compression_kPa_dry_final": [
+      0.14532197690325402,
+      0.482708581256061
+    ],
+    "center_needle_tip_displacement_um_dry_final": [
+      -0.12503386240177689,
+      -0.06694574254203368
+    ],
+    "patch_reaction_uN_dry_final": [
+      1.0919180654605558,
+      3.6291106246564557
+    ],
+    "center_final_compression_half_wet_modulus_kPa": 0.2632233803837863
+  },
+  "dry_start_checkpoints": [
+    {
+      "time_min": 60,
+      "faradaic_current_nA": 0.6538164180936827,
+      "needle_hydration_fraction": 0.7947755101305196,
+      "backing_hydration_fraction": 0.7164303784465192
+    },
+    {
+      "time_min": 120,
+      "faradaic_current_nA": 0.9491452416222038,
+      "needle_hydration_fraction": 0.9413942485951846,
+      "backing_hydration_fraction": 0.9159142099020923
+    },
+    {
+      "time_min": 180,
+      "faradaic_current_nA": 1.0292484444367032,
+      "needle_hydration_fraction": 0.9825649495936072,
+      "backing_hydration_fraction": 0.9748421006772077
+    },
+    {
+      "time_min": 240,
+      "faradaic_current_nA": 1.0532796232364834,
+      "needle_hydration_fraction": 0.9947810158757436,
+      "backing_hydration_fraction": 0.9924629467036726
+    }
+  ],
+  "checks": {
+    "mass_balance": {
+      "dry": {
+        "max_water_balance_error_m3": 4.601109439264961e-20,
+        "max_water_relative_balance_error": 1.563042063616834e-12,
+        "max_levodopa_balance_error_mol": 3.6271223625596706e-22,
+        "max_levodopa_relative_balance_error": 1.4210124339292138e-12
+      },
+      "prehydrated": {
+        "max_water_balance_error_m3": 0.0,
+        "max_water_relative_balance_error": 0.0,
+        "max_levodopa_balance_error_mol": 3.3583747419624305e-19,
+        "max_levodopa_relative_balance_error": 1.2260144999918218e-09
+      },
+      "half_time_step": {
+        "max_water_balance_error_m3": 6.930284608091776e-20,
+        "max_water_relative_balance_error": 2.354273988724383e-12,
+        "max_levodopa_balance_error_mol": 9.091878154694177e-23,
+        "max_levodopa_relative_balance_error": 3.5619216828335993e-13
+      }
+    },
+    "max_contact_residual_m": 8.470329472543003e-22,
+    "half_time_step": {
+      "step_s": 2.5,
+      "t90_s": 7415.291779524112,
+      "t90_change_s": -3.207079260775572,
+      "max_current_change_nA": 0.0005242728222235253,
+      "max_needle_cell_hydration_change_percentage_points": 3.0186881728934245
+    },
+    "double_axial_resolution": {
+      "cells": 5163,
+      "relative_steady_current_change": 0.0031469890664792555,
+      "steady_current_nA": 1.0669291600689383
+    }
+  },
+  "assumptions": {
+    "geometry": "All cast posts are assumed to reproduce the steel CAD mold master. The cast backing planform is modeled by the master footprint.",
+    "transport": "A shared effective dermis supplies the immersed ends. Remote tissue is held at full hydration and fixed levodopa concentration. Backing, dermis and electrode are reduced finite-volume domains. The geometry stays fixed during transport.",
+    "electrode": "The Faradaic magnitudes sum local reaction over the modeled footprint. Below-post tiles report electrode location, and shared backing allows analyte from neighboring posts.",
+    "mechanics": "A held post-insertion backing closure loads tapered axial posts against a shared elastic dermis half-space. Local hydration drives axial eigenstrain and optional stiffness variation. Peak compression is a cell-mean and depends on sampling resolution near the tip. Cap compression is axial reaction divided by flat-tip area. The model omits puncture, shaft friction, bending and transport feedback from stress or deformation.",
+    "interpretation": "The stress\u2013hydration correlation describes this simulated loading case. The parameters and signal require experimental calibration."
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "case_count": 54,
+  "modes": 128,
+  "comparison_modes": 256,
+  "baseline": {
+    "case_id": "C014",
+    "path_um": 800.0,
+    "D_m2_s": 3e-10,
+    "wetting_s": 600.0,
+    "diffusion_scale_s": 2133.333333333333,
+    "first_mode_s": 216.15185843698723,
+    "analytical_peak_nA": 0.6676358519606429,
+    "numerical_peak_nA": 0.6665658769560427,
+    "peak_error_pct": 0.16026326349281036,
+    "analytical_lag_s": 350.0,
+    "numerical_lag_s": 350.0,
+    "abs_lag_difference_s": 0.0,
+    "max_abs_trace_error_pct_peak": 0.315803890067394,
+    "max_abs_mode_doubling_change_nA": 0.0
+  },
+  "maxima": {
+    "peak_error_pct": 0.43654677023839417,
+    "abs_lag_difference_s": 10.0,
+    "max_abs_trace_error_pct_peak": 2.0158860285811655,
+    "max_abs_mode_doubling_change_nA": 0.0
+  },
+  "source": "fabrication_diffusion/time_series.csv",
+  "sample_s": 10.0,
+  "scope": "Independent analytical check of 1D ideal-sink transient diffusion only. No measurements or enzyme fit."
+}

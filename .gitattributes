@@ -1,0 +1,14 @@
+# Preserve the exact saved CSV byte streams, including the solver's line endings.
+*.csv -text
+*.step -text
+*.dxf -text
+*.vtu -text
+*.pvd -text
+*.npz binary
+*.mp4 binary
+*.docx binary
+*.pptx binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.stl binary

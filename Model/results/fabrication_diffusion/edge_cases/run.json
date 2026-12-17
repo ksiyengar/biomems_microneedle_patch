@@ -1,0 +1,606 @@
+{
+  "edge_case_count": 20,
+  "baseline_case_count": 54,
+  "run_settings": {
+    "cells": 64,
+    "step_s": 5.0,
+    "sample_s": 10.0,
+    "duration_s": 43200
+  },
+  "electrode_settings": {
+    "active_area_m2": 1e-06,
+    "electrons": 2,
+    "faradaic_efficiency": 1.0
+  },
+  "reference": {
+    "name": "Original reference case",
+    "needle_um": 600.0,
+    "backing_um": 200.0,
+    "diffusivity_m2_s": 3e-10,
+    "wetting_min": 10.0,
+    "inlet_min_uM": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        30.0,
+        10.0
+      ],
+      [
+        75.0,
+        0.0
+      ],
+      [
+        240.0,
+        0.0
+      ]
+    ],
+    "electrode_biot": null,
+    "second_pulse_min": null,
+    "peak_current_nA": 0.6665658769560427,
+    "peak_time_s": 2150.0,
+    "peak_lag_s": 350.0,
+    "peak_to_steady_input_peak_fraction": 0.9211291323247065,
+    "current_at_source_return_nA": 0.09530452339696334,
+    "current_at_source_return_fraction_of_peak": 0.14297840122297212,
+    "recovery_s": 107.94373779659236,
+    "max_relative_mass_balance_error": 1.0595984705961155e-13,
+    "inlet_peak_uM": 10.0,
+    "inlet_peak_s": 1800.0,
+    "inlet_final_return_s": 4500.0,
+    "electrode_rate_m_s": null,
+    "steady_flux_fraction_of_ideal": 1.0,
+    "second_peak_lag_s": null,
+    "inter_pulse_current_fraction_of_first_peak": null
+  },
+  "case_inputs": {
+    "E01": {
+      "name": "Needle -50 \u00b5m, backing -25 \u00b5m",
+      "needle_um": 550.0,
+      "backing_um": 175.0,
+      "diffusivity_m2_s": 3e-10,
+      "wetting_min": 10.0,
+      "inlet_min_uM": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          30.0,
+          10.0
+        ],
+        [
+          75.0,
+          0.0
+        ],
+        [
+          240.0,
+          0.0
+        ]
+      ],
+      "electrode_biot": null,
+      "second_pulse_min": null
+    },
+    "E02": {
+      "name": "Needle -50 \u00b5m, backing +25 \u00b5m",
+      "needle_um": 550.0,
+      "backing_um": 225.0,
+      "diffusivity_m2_s": 3e-10,
+      "wetting_min": 10.0,
+      "inlet_min_uM": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          30.0,
+          10.0
+        ],
+        [
+          75.0,
+          0.0
+        ],
+        [
+          240.0,
+          0.0
+        ]
+      ],
+      "electrode_biot": null,
+      "second_pulse_min": null
+    },
+    "E03": {
+      "name": "Needle +50 \u00b5m, backing -25 \u00b5m",
+      "needle_um": 650.0,
+      "backing_um": 175.0,
+      "diffusivity_m2_s": 3e-10,
+      "wetting_min": 10.0,
+      "inlet_min_uM": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          30.0,
+          10.0
+        ],
+        [
+          75.0,
+          0.0
+        ],
+        [
+          240.0,
+          0.0
+        ]
+      ],
+      "electrode_biot": null,
+      "second_pulse_min": null
+    },
+    "E04": {
+      "name": "Needle +50 \u00b5m, backing +25 \u00b5m",
+      "needle_um": 650.0,
+      "backing_um": 225.0,
+      "diffusivity_m2_s": 3e-10,
+      "wetting_min": 10.0,
+      "inlet_min_uM": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          30.0,
+          10.0
+        ],
+        [
+          75.0,
+          0.0
+        ],
+        [
+          240.0,
+          0.0
+        ]
+      ],
+      "electrode_biot": null,
+      "second_pulse_min": null
+    },
+    "E05": {
+      "name": "700 \u00b5m, D=3e-11",
+      "needle_um": 500.0,
+      "backing_um": 200.0,
+      "diffusivity_m2_s": 3e-11,
+      "wetting_min": 10.0,
+      "inlet_min_uM": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          30.0,
+          10.0
+        ],
+        [
+          75.0,
+          0.0
+        ],
+        [
+          240.0,
+          0.0
+        ]
+      ],
+      "electrode_biot": null,
+      "second_pulse_min": null
+    },
+    "E06": {
+      "name": "700 \u00b5m, D=1e-09",
+      "needle_um": 500.0,
+      "backing_um": 200.0,
+      "diffusivity_m2_s": 1e-09,
+      "wetting_min": 10.0,
+      "inlet_min_uM": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          30.0,
+          10.0
+        ],
+        [
+          75.0,
+          0.0
+        ],
+        [
+          240.0,
+          0.0
+        ]
+      ],
+      "electrode_biot": null,
+      "second_pulse_min": null
+    },
+    "E07": {
+      "name": "1300 \u00b5m, D=3e-11",
+      "needle_um": 1100.0,
+      "backing_um": 200.0,
+      "diffusivity_m2_s": 3e-11,
+      "wetting_min": 10.0,
+      "inlet_min_uM": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          30.0,
+          10.0
+        ],
+        [
+          75.0,
+          0.0
+        ],
+        [
+          240.0,
+          0.0
+        ]
+      ],
+      "electrode_biot": null,
+      "second_pulse_min": null
+    },
+    "E08": {
+      "name": "1300 \u00b5m, D=1e-09",
+      "needle_um": 1100.0,
+      "backing_um": 200.0,
+      "diffusivity_m2_s": 1e-09,
+      "wetting_min": 10.0,
+      "inlet_min_uM": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          30.0,
+          10.0
+        ],
+        [
+          75.0,
+          0.0
+        ],
+        [
+          240.0,
+          0.0
+        ]
+      ],
+      "electrode_biot": null,
+      "second_pulse_min": null
+    },
+    "E09": {
+      "name": "Short pulse, 0 min wetting",
+      "needle_um": 600.0,
+      "backing_um": 200.0,
+      "diffusivity_m2_s": 3e-10,
+      "wetting_min": 0,
+      "inlet_min_uM": [
+        [
+          0,
+          0
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          25,
+          0
+        ]
+      ],
+      "electrode_biot": null,
+      "second_pulse_min": null
+    },
+    "E10": {
+      "name": "Short pulse, 30 min wetting",
+      "needle_um": 600.0,
+      "backing_um": 200.0,
+      "diffusivity_m2_s": 3e-10,
+      "wetting_min": 30,
+      "inlet_min_uM": [
+        [
+          0,
+          0
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          25,
+          0
+        ]
+      ],
+      "electrode_biot": null,
+      "second_pulse_min": null
+    },
+    "E11": {
+      "name": "Broad pulse, 0 min wetting",
+      "needle_um": 600.0,
+      "backing_um": 200.0,
+      "diffusivity_m2_s": 3e-10,
+      "wetting_min": 0,
+      "inlet_min_uM": [
+        [
+          0,
+          0
+        ],
+        [
+          60,
+          10
+        ],
+        [
+          150,
+          0
+        ]
+      ],
+      "electrode_biot": null,
+      "second_pulse_min": null
+    },
+    "E12": {
+      "name": "Broad pulse, 30 min wetting",
+      "needle_um": 600.0,
+      "backing_um": 200.0,
+      "diffusivity_m2_s": 3e-10,
+      "wetting_min": 30,
+      "inlet_min_uM": [
+        [
+          0,
+          0
+        ],
+        [
+          60,
+          10
+        ],
+        [
+          150,
+          0
+        ]
+      ],
+      "electrode_biot": null,
+      "second_pulse_min": null
+    },
+    "E13": {
+      "name": "Electrode Bi=0.1",
+      "needle_um": 600.0,
+      "backing_um": 200.0,
+      "diffusivity_m2_s": 3e-10,
+      "wetting_min": 10.0,
+      "inlet_min_uM": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          30.0,
+          10.0
+        ],
+        [
+          75.0,
+          0.0
+        ],
+        [
+          240.0,
+          0.0
+        ]
+      ],
+      "electrode_biot": 0.1,
+      "second_pulse_min": null
+    },
+    "E14": {
+      "name": "Electrode Bi=0.3",
+      "needle_um": 600.0,
+      "backing_um": 200.0,
+      "diffusivity_m2_s": 3e-10,
+      "wetting_min": 10.0,
+      "inlet_min_uM": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          30.0,
+          10.0
+        ],
+        [
+          75.0,
+          0.0
+        ],
+        [
+          240.0,
+          0.0
+        ]
+      ],
+      "electrode_biot": 0.3,
+      "second_pulse_min": null
+    },
+    "E15": {
+      "name": "Electrode Bi=1",
+      "needle_um": 600.0,
+      "backing_um": 200.0,
+      "diffusivity_m2_s": 3e-10,
+      "wetting_min": 10.0,
+      "inlet_min_uM": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          30.0,
+          10.0
+        ],
+        [
+          75.0,
+          0.0
+        ],
+        [
+          240.0,
+          0.0
+        ]
+      ],
+      "electrode_biot": 1,
+      "second_pulse_min": null
+    },
+    "E16": {
+      "name": "Electrode Bi=10",
+      "needle_um": 600.0,
+      "backing_um": 200.0,
+      "diffusivity_m2_s": 3e-10,
+      "wetting_min": 10.0,
+      "inlet_min_uM": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          30.0,
+          10.0
+        ],
+        [
+          75.0,
+          0.0
+        ],
+        [
+          240.0,
+          0.0
+        ]
+      ],
+      "electrode_biot": 10,
+      "second_pulse_min": null
+    },
+    "E17": {
+      "name": "Zero donor",
+      "needle_um": 600.0,
+      "backing_um": 200.0,
+      "diffusivity_m2_s": 3e-10,
+      "wetting_min": 10.0,
+      "inlet_min_uM": [
+        [
+          0,
+          0
+        ]
+      ],
+      "electrode_biot": null,
+      "second_pulse_min": null
+    },
+    "E18": {
+      "name": "One-tenth amplitude",
+      "needle_um": 600.0,
+      "backing_um": 200.0,
+      "diffusivity_m2_s": 3e-10,
+      "wetting_min": 10.0,
+      "inlet_min_uM": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          30.0,
+          1.0
+        ],
+        [
+          75.0,
+          0.0
+        ],
+        [
+          240.0,
+          0.0
+        ]
+      ],
+      "electrode_biot": null,
+      "second_pulse_min": null
+    },
+    "E19": {
+      "name": "Same total path, different layer lengths",
+      "needle_um": 700.0,
+      "backing_um": 100.0,
+      "diffusivity_m2_s": 3e-10,
+      "wetting_min": 10.0,
+      "inlet_min_uM": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          30.0,
+          10.0
+        ],
+        [
+          75.0,
+          0.0
+        ],
+        [
+          240.0,
+          0.0
+        ]
+      ],
+      "electrode_biot": null,
+      "second_pulse_min": null
+    },
+    "E20": {
+      "name": "Two short pulses with a five-minute gap",
+      "needle_um": 600.0,
+      "backing_um": 200.0,
+      "diffusivity_m2_s": 3e-10,
+      "wetting_min": 0,
+      "inlet_min_uM": [
+        [
+          0,
+          0
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          25,
+          0
+        ],
+        [
+          30,
+          0
+        ],
+        [
+          40,
+          10
+        ],
+        [
+          55,
+          0
+        ]
+      ],
+      "electrode_biot": null,
+      "second_pulse_min": 30
+    }
+  },
+  "checks": {
+    "max_zero_donor_current_nA": 0.0,
+    "max_entire_pulse_missed_current_nA": 0.0,
+    "tenth_amplitude_relative_trace_error": 1.4573880544009228e-16,
+    "equal_total_path_relative_trace_error": 0.0,
+    "pulse_superposition_relative_trace_error": 7.911101689695187e-16,
+    "fast_and_slow_refinement": {
+      "E06": {
+        "peak_lag_change_s": 0.0,
+        "recovery_change_s": 0.0,
+        "peak_current_relative_change": 0.0006961791012376484
+      },
+      "E07": {
+        "peak_lag_change_s": 0.0,
+        "recovery_change_s": -10.489066646474384,
+        "peak_current_relative_change": 0.001265434374877028
+      }
+    },
+    "max_relative_mass_balance_error": 2.4721945198405557e-13
+  },
+  "definitions": {
+    "dimensions": "The \u00b150 \u00b5m needle perturbation and \u00b125 \u00b5m backing perturbation are illustrative tolerances.",
+    "electrode_biot": "Bi = kL/D compares the finite electrode uptake rate to gel diffusion. These values are illustrative.",
+    "peak_lag": "Time from the inlet maximum to the current maximum. The repeated case reports separate peak lags.",
+    "recovery": "Time after the last inlet return to zero until current stays at or below 10% of its peak.",
+    "no_signal": "Only the peak current and other defined values are reported for no-signal cases."
+  }
+}

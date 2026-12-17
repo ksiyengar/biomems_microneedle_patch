@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>37-needle simulation | Biomems</title>
+<style>
+  :root { color-scheme: light; --ink: #173043; --muted: #496374; --teal: #067d72; --rust: #a44d29; --line: #dbe5ea; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 28px 22px 35px; background: #edf3f5; color: var(--ink); font: 15px/1.45 system-ui, sans-serif; }
+  main { max-width: 1290px; margin: auto; }
+  h1 { font-size: clamp(27px, 4vw, 43px); line-height: 1.12; letter-spacing: -.04em; margin: 0 0 8px; }
+  h2 { font-size: 19px; margin: 0; letter-spacing: -.02em; }
+  p { margin: 5px 0; color: var(--muted); }
+  .card { background: white; border: 1px solid var(--line); border-radius: 13px; padding: 16px; }
+  .control { margin: 23px 0 12px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; }
+  button, select { border: 1px solid #b1c6d2; border-radius: 7px; padding: 6px 10px; color: var(--ink); background: white; font: inherit; }
+  button { color: white; background: var(--ink); border-color: var(--ink); min-width: 77px; cursor: pointer; }
+  input { accent-color: var(--teal); width: 100%; }
+  output { min-width: 75px; font-variant-numeric: tabular-nums; text-align: right; font-weight: 700; }
+  .stats, .views { display: grid; gap: 12px; }
+  .stats { grid-template-columns: repeat(4,minmax(0,1fr)); margin-bottom: 12px; }
+  .stat { display: block; font-size: clamp(18px, 2vw, 28px); font-weight: 720; letter-spacing: -.035em; }
+  .hint { color: var(--muted); font-size: 13px; }
+  .views { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .head { min-height: 40px; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  canvas { display: block; width: 100%; height: 310px; }
+  #map { cursor: pointer; }
+  #signal { height: 240px; }
+  .wide { grid-column: 1 / -1; }
+  .scale { display: flex; gap: 10px; width: 100%; align-items: center; justify-content: center; font-size: 13px; }
+  #gradient { height: 8px; border-radius: 4px; width: min(42%, 190px); }
+  footer { margin-top: 12px; }
+  @media (max-width: 750px) { .views { grid-template-columns: 1fr; } .stats { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+</style>
+<main>
+  <header>
+    <h1>37-needle simulation</h1>
+    <p>Follow dermal fluid uptake, axial stress and deformation, and levodopa delivery to the shared electrode.</p>
+  </header>
+  <div class="card control">
+    <button type="button" id="play">Play</button>
+    <input type="range" id="time" min="0" value="0" aria-label="Simulation time">
+    <output id="timeLabel" for="time"></output>
+  </div>
+  <div class="stats">
+    <div class="card"><span class="hint">Patch electrode current</span><span id="current" class="stat"></span></div>
+    <div class="card"><span class="hint">Water in needle and backing gel</span><span id="water" class="stat"></span></div>
+    <div class="card"><span class="hint">Selected post hydration</span><span id="hydration" class="stat"></span></div>
+    <div class="card"><span class="hint">Selected post peak cell compression</span><span id="stress" class="stat"></span></div>
+  </div>
+  <div class="views">
+    <section class="card">
+      <div class="head">
+        <h2>Array map</h2>
+        <select id="metric" aria-label="Displayed field">
+          <option value="hydration">Hydration</option>
+          <option value="stress">Axial compression</option>
+          <option value="aqueous">Levodopa in gel</option>
+        </select>
+      </div>
+      <canvas id="map" aria-label="Top view of the 37 mold-derived post locations"></canvas>
+      <div class="scale"><span id="minimum"></span><div id="gradient"></div><span id="maximum"></span></div>
+    </section>
+    <section class="card">
+      <div class="head">
+        <h2>Selected post cross-section</h2>
+        <select id="post" aria-label="Post to inspect"></select>
+      </div>
+      <canvas id="section" aria-label="Axial field through the selected post and its dry outline"></canvas>
+      <label>Deformation display <select id="scale"><option value="1">1× physical</option><option value="100" selected>100×</option><option value="500">500×</option></select></label>
+      <p id="detail" class="hint"></p>
+    </section>
+    <section class="card wide">
+      <div class="head"><h2>Patch electrode response</h2></div>
+      <canvas id="signal" aria-label="Faradaic current for dry startup and the prehydrated control"></canvas>
+      <p class="hint">Solid red shows dry startup. Solid teal shows the prehydrated control. The dotted line marks the fully wet steady current.</p>
+    </section>
+  </div>
+  <footer class="hint">The viewer shows reduced-order transport and post-insertion mechanics. Deformation is amplified by default. Hydration drives swelling while transport uses fixed geometry. Simulated currents use illustrative electrode kinetics.</footer>
+</main>
+<script>
+"use strict";
+const data = /* ARRAY_SIMULATION_DATA */ null;
+const get = id => document.getElementById(id);
+const timeSlider = get("time");
+const postSelect = get("post");
+const signal = get("signal");
+const map = get("map");
+const section = get("section");
+const palettes = {
+  hydration: { unit: "%", digits: 0, rgb: [0,112,130], max: 100, section: "cellHydration" },
+  stress: { unit: "kPa", digits: 2, rgb: [171,64,40], section: "cellStress" },
+  aqueous: { unit: "µM", digits: 2, rgb: [87,64,157], section: "cellAqueous" }
+};
+let timer, locations = [];
+
+function context(canvas) {
+  const {width, height} = canvas.getBoundingClientRect();
+  const pixelRatio = window.devicePixelRatio || 1;
+  canvas.width = Math.round(width * pixelRatio);
+  canvas.height = Math.round(height * pixelRatio);
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+  ctx.font = "13px system-ui";
+  ctx.fillStyle = "#496374";
+  return [ctx, width, height];
+}
+
+function text(ctx, value, x, y, align = "left") {
+  ctx.save();
+  ctx.fillStyle = "#496374";
+  ctx.textAlign = align;
+  ctx.fillText(value, x, y);
+  ctx.restore();
+}
+
+function line(ctx, points, color, width = 1) {
+  if (!points.length) return;
+  ctx.beginPath();
+  ctx.moveTo(...points[0]);
+  for (const point of points.slice(1)) ctx.lineTo(...point);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.stroke();
+}
+
+function polygon(ctx, points, fill) {
+  ctx.beginPath();
+  ctx.moveTo(...points[0]);
+  for (const point of points.slice(1)) ctx.lineTo(...point);
+  ctx.closePath();
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+  else ctx.stroke();
+}
+
+function color(field, value) {
+  const fraction = Math.min(1, Math.max(0, value / field.max));
+  return "rgb(" + field.rgb.map(channel => Math.round(244 + (channel - 244) * fraction)).join(",") + ")";
+}
+
+function format(value, digits, unit) {
+  return value === null ? "unavailable" : value.toFixed(digits) + " " + unit;
+}
+
+function drawMap(frame, post, key, field) {
+  const [ctx, w, h] = context(map);
+  const extent = Math.max(...data.xy.flat().map(Math.abs)) + 0.42;
+  const factor = Math.min(w - 54, h - 31) / (2 * extent);
+  const x = value => w / 2 + factor * value;
+  const y = value => h / 2 - factor * value;
+  for (let i = -Math.floor(extent); i <= extent; i++) {
+    line(ctx, [[x(i), y(-extent)], [x(i), y(extent)]], "#edf2f4");
+    line(ctx, [[x(-extent), y(i)], [x(extent), y(i)]], "#edf2f4");
+  }
+  text(ctx, "x (mm)", x(extent) - 2, h - 3, "right");
+  text(ctx, "y (mm)", x(-extent) + 2, 15);
+  locations = data.xy.map(([cx, cy]) => [x(cx), y(cy)]);
+  for (const [i, [cx, cy]] of locations.entries()) {
+    const radius = Math.max(7, data.radii[i][0] * factor / 1000);
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, 2 * Math.PI);
+    ctx.fillStyle = color(field, data[key][frame][i]);
+    ctx.fill();
+    ctx.strokeStyle = i === post ? "#142c3f" : "#7795a4";
+    ctx.lineWidth = i === post ? 2.7 : 0.85;
+    ctx.stroke();
+    if (i === post) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius + 4, 0, 2 * Math.PI);
+      ctx.stroke();
+    }
+  }
+}
+
+function drawSection(frame, post, field) {
+  const [ctx, w, h] = context(section);
+  const tip = data.z.at(-1);
+  const factor = (h - 60) / (tip + 180);
+  const x = radius => w * .45 + radius * factor;
+  const y = length => 26 + (length + 20) * factor;
+  const wetStart = tip - data.wetDepth;
+  const radii = data.radii[post];
+  const exaggeration = Number(get("scale").value);
+  const edges = data.z.map((value, i) => value + exaggeration * data.displacement[frame][post][i]);
+  ctx.fillStyle = "#eef5f3";
+  ctx.fillRect(7, y(wetStart), w - 14, h - y(wetStart) - 12);
+  line(ctx, [[7, y(wetStart)], [w - 7, y(wetStart)]], "#a4bfb9");
+  text(ctx, "Dermis surface", w - 13, y(wetStart) - 5, "right");
+  line(ctx, [[80, y(0)], [w - 12, y(0)]], "#b6c8d1");
+  text(ctx, "Fixed base", w - 13, y(0) - 5, "right");
+  for (let i = 0; i < edges.length - 1; i++) {
+    const c = color(field, data[field.section][frame][post][i]);
+    polygon(ctx, [[x(-radii[i]), y(edges[i])], [x(radii[i]), y(edges[i])],
+      [x(radii[i+1]), y(edges[i+1])], [x(-radii[i+1]), y(edges[i+1])]], c);
+  }
+  const outline = positions => [
+    ...radii.map((radius, i) => [x(-radius), y(positions[i])]),
+    ...radii.map((radius, i) => [x(radius), y(positions[i])]).reverse()
+  ];
+  ctx.strokeStyle = "#163649";
+  ctx.lineWidth = 1.3;
+  polygon(ctx, outline(edges));
+  ctx.setLineDash([4, 4]);
+  ctx.strokeStyle = "#7b8f9c";
+  polygon(ctx, outline(data.z));
+  ctx.setLineDash([]);
+  for (const depth of [0, 250, 500, 750, 1000].filter(depth => depth <= tip + .001)) {
+    text(ctx, String(depth), 43, y(depth) + 4, "right");
+    line(ctx, [[49, y(depth)], [59, y(depth)]], "#8ea7b3");
+  }
+  text(ctx, "µm", 23, 16);
+}
+
+function drawSignal(frame) {
+  const [ctx, w, h] = context(signal);
+  const maxValue = Math.max(data.steady, ...data.current, ...data.prehydrated, .001);
+  const upper = maxValue * 1.08;
+  const x = minutes => 60 + (w - 82) * minutes / data.time.at(-1);
+  const y = value => 16 + (h - 58) * (1 - value / upper);
+  for (let i = 0; i <= 4; i++) {
+    const value = upper * i / 4;
+    line(ctx, [[x(0), y(value)], [w - 22, y(value)]], "#e6edf0");
+    text(ctx, value.toPrecision(2), 50, y(value) + 4, "right");
+    const minutes = data.time.at(-1) * i / 4;
+    text(ctx, minutes.toLocaleString(undefined, {maximumSignificantDigits: 3}), x(minutes), h - 21, "center");
+  }
+  text(ctx, "nA", 10, 20);
+  text(ctx, "Elapsed time (min)", w / 2, h - 4, "center");
+  ctx.setLineDash([4, 5]);
+  line(ctx, [[x(0), y(data.steady)], [x(data.time.at(-1)), y(data.steady)]], "#627982");
+  ctx.setLineDash([]);
+  line(ctx, data.current.map((value, i) => [x(data.time[i]), y(value)]), "#a44d29", 2.1);
+  line(ctx, data.prehydrated.map((value, i) => [x(data.time[i]), y(value)]), "#067d72", 2.1);
+  line(ctx, [[x(data.time[frame]), y(0)], [x(data.time[frame]), y(upper)]], "#273f52");
+}
+
+function draw() {
+  const frame = Number(timeSlider.value);
+  const post = Number(postSelect.value);
+  const key = get("metric").value;
+  const field = palettes[key];
+  get("timeLabel").textContent = format(data.time[frame], 1, "min");
+  get("current").textContent = format(data.current[frame], 3, "nA");
+  get("water").textContent = format(data.isf[frame], 3, "µL");
+  get("hydration").textContent = format(data.hydration[frame][post], 1, "%");
+  get("stress").textContent = format(data.stress[frame][post], 3, "kPa");
+  get("minimum").textContent = "0";
+  get("maximum").textContent = format(field.max, field.digits, field.unit);
+  get("gradient").style.background = "linear-gradient(to right, " + color(field, 0) + ", " + color(field, field.max) + ")";
+  const displacement = format(data.tip[frame][post], 4, "µm");
+  const capStress = format(data.capStress[frame][post], 3, "kPa");
+  const local = format(data.localCurrent[frame][post], 2, "pA");
+  get("detail").textContent = "Tip displacement " + displacement + " · Cap compression " + capStress +
+    " · Electrode tile below post " + local +
+    " · Dashed outline marks undeformed geometry.";
+  drawMap(frame, post, key, field);
+  drawSection(frame, post, field);
+  drawSignal(frame);
+}
+
+function selectMapPost(event) {
+  const area = map.getBoundingClientRect();
+  let best = Infinity, selected = -1;
+  for (const [i, [x, y]] of locations.entries()) {
+    const distance = Math.hypot(event.clientX - area.left - x, event.clientY - area.top - y);
+    if (distance < best) { best = distance; selected = i; }
+  }
+  if (best <= 22) { postSelect.value = selected; draw(); }
+}
+
+function play() {
+  if (timer !== undefined) {
+    clearInterval(timer);
+    timer = undefined;
+    get("play").textContent = "Play";
+    return;
+  }
+  if (timeSlider.value === timeSlider.max) timeSlider.value = 0;
+  get("play").textContent = "Pause";
+  draw();
+  timer = setInterval(() => {
+    timeSlider.stepUp();
+    draw();
+    if (timeSlider.value === timeSlider.max) play();
+  }, 85);
+}
+
+function start() {
+  if (!data) throw new Error("Run simulate_array.py to populate this viewer.");
+  for (const key of ["stress", "aqueous"]) {
+    const field = palettes[key];
+    let maximum = 0;
+    for (const frame of data[field.section]) {
+      for (const post of frame) maximum = Math.max(maximum, ...post);
+    }
+    field.max = Math.max(maximum, .01);
+  }
+  timeSlider.max = data.time.length - 1;
+  timeSlider.value = timeSlider.max;
+  data.groups.forEach((group, i) => postSelect.add(new Option("Post " + (i + 1) + " · " + group, i)));
+  postSelect.value = data.center;
+  for (const id of ["time", "post", "metric", "scale"]) get(id).addEventListener("input", draw);
+  get("play").addEventListener("click", play);
+  map.addEventListener("click", selectMapPost);
+  new ResizeObserver(draw).observe(document.querySelector("main"));
+  draw();
+}
+start();
+</script>
+</html>

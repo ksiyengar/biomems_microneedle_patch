@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<VTKFile type="Collection" version="0.1" byte_order="LittleEndian">
+  <Collection>
+    <DataSet timestep="0" group="" part="0" file="frames/array_000min.vtu" />
+    <DataSet timestep="60" group="" part="0" file="frames/array_001min.vtu" />
+    <DataSet timestep="300" group="" part="0" file="frames/array_005min.vtu" />
+    <DataSet timestep="600" group="" part="0" file="frames/array_010min.vtu" />
+    <DataSet timestep="1200" group="" part="0" file="frames/array_020min.vtu" />
+    <DataSet timestep="1800" group="" part="0" file="frames/array_030min.vtu" />
+    <DataSet timestep="3600" group="" part="0" file="frames/array_060min.vtu" />
+    <DataSet timestep="5400" group="" part="0" file="frames/array_090min.vtu" />
+    <DataSet timestep="7200" group="" part="0" file="frames/array_120min.vtu" />
+    <DataSet timestep="10800" group="" part="0" file="frames/array_180min.vtu" />
+    <DataSet timestep="14400" group="" part="0" file="frames/array_240min.vtu" />
+  </Collection>
+</VTKFile>

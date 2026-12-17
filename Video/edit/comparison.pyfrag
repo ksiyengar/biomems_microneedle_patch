@@ -1,0 +1,30 @@
+@lru_cache(None)
+def pairs():
+ a={r['case']:r for r in csvget('transient_enzyme/array/cases')}
+ b={r['back_um']:r for r in csvget('candidate/pulses') if r['grid']=='1' and r['peak_uM']=='10' and r['wetted_um']=='350' and r['tip_d_um']=='20' and r['height_um']=='500' and r['back_um'] in ('0','100') and float(r['factor'])== (1 if r['back_um']=='0' else 2)}
+ return [(100*float(d['peak1_nA'])/float(c['peak1_nA']),float(d['lag1_min'])-float(c['lag1_min'])) for c,d in ((a['proposal_w350_direct_c10_tau10'],a['proposal_w350_planar_b100_c10_tau10']),(b['0'],b['100']))]
+def revised(s):
+ im=base();p=im,s;d=ImageDraw.Draw(im)
+ title(im,'Can the flat sensor retain more of the signal?','Each simulation uses a direct coating on the same needle geometry as its comparison.')
+ cols=[slate,teal]
+ for j,xc in enumerate([289,702]):
+  col=[muted,teal][j];hi=[600,500][j];tip=[10,20][j];t=smooth((s-.36)/1.5) if j else 1
+  label(im,xc,292,['Baseline','Revised'][j],42,col,0,'mm')
+  a=132;bt=420+int(.66*(600-100*t if j else hi));r=round(.33*(10+10*t if j else 10))
+  d.rectangle((xc-152,354,xc+152,420),fill=['#DCE5EC','#B7EBE3'][j])
+  pts=[(xc-a,420),(xc-r,bt),(xc+r,bt),(xc+a,420)]
+  d.polygon(pts,fill=['#DCE5EC','#B7EBE3'][j]);link(im,pts,col,4)
+  link(im,[(xc-152,420),(xc-152,354),(xc+152,354),(xc+152,420)],col,4)
+  label(im,xc,876,str(hi)+' µm tall',35,col,2,'mm')
+  label(im,xc,931,str(tip)+' µm tip diameter',30,muted,5,'mm')
+ label(im,1001,296,'Peak current relative to direct coating',39,dark,0,maxw=822)
+ for j,(ratio,lag) in enumerate(pairs()):
+  y=436+j*213;col=[muted,teal][j];st=[0,3.15][j]
+  show(p,1001,y-61,['Baseline','Revised'][j],36,col,2,st)
+  length=ratio*15*smooth((s-st-.2)/1.23)
+  if length>1:d.rectangle((1004,y,1004+round(length),y+69),fill=col)
+  show(p,1026+round(ratio*15),y+31,'%.1f%%'%ratio,52,col,0,st+1.18)
+  show(p,1000,y+120,'Peak arrived %.2f minutes later'%lag,32,muted,5,st+1.55)
+ show(p,1000,879,'The model assumes twice the baseline',35,dark,2,1.85)
+ show(p,1000,931,'levodopa diffusivity in both gel layers.',35,dark,2,2.11)
+ return im

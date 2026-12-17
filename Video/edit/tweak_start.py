@@ -1,0 +1,10 @@
+from pathlib import Path
+p=Path('film.py')
+v=p.read_text().replace(' x=np.arange(W);r=(1-np.cos(np.pi*np.clip((x-445)/710,0,1)))/2\n return Image.fromarray(np.repeat((239-234*r).astype(\'uint8\')[None,:],H,axis=0))',""" y,x=np.indices((H,W))
+ r=np.clip((x-762)/236,0,1)*np.clip((488-np.abs(y-H/2))/196,0,1)
+ return Image.fromarray(np.round(255*(1-(1-np.cos(r*np.pi))/2)).astype('uint8'))""")
+v=v.replace(" im=Image.composite(Image.new('RGB',(W,H),'#07192D'),im,tint())",""" matte=Image.new('RGB',(W,H),'#091B30')
+ frame=matte.copy()
+ frame.paste(im.resize((1424,802),Image.Resampling.LANCZOS),(536+round(99*s/7),149))
+ im=Image.composite(matte,frame,tint())""").replace('setpts=0.7*(PTS-STARTPTS)','setpts=PTS-STARTPTS')
+p.write_text(v)

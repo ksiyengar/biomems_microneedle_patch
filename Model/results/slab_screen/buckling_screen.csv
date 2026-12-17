@@ -1,0 +1,7 @@
+needle_design,needle_length_um,base_diameter_um,tip_diameter_um,tip_diameter_source,material,elastic_modulus_mpa,modulus_source,effective_length_factor,lower_bound_mn,estimate_upper_bound_mn,base_cylinder_upper_bound_mn,ideal_critical_mn,insertion_force_mn,screen_status
+Proposed design,600.0,400.0,10.0,assumed,Elastic modulus sensitivity,0.05,illustrative,2.0,1.682198170589183e-07,0.15770782579971013,0.4306427316708307,0.0010235542171936366,,insertion_force_unavailable
+Proposed design,600.0,400.0,10.0,assumed,Elastic modulus sensitivity,5.0,illustrative,2.0,1.6821981705891828e-05,15.770782579971012,43.06427316708307,0.10235542171936365,,insertion_force_unavailable
+Proposed design,600.0,400.0,10.0,assumed,Elastic modulus sensitivity,100.0,illustrative,2.0,0.00033643963411783654,315.4156515994202,861.2854633416614,2.047108434387273,,insertion_force_unavailable
+Mold master,1000.0,600.0,10.0,CAD master,Elastic modulus sensitivity,0.05,illustrative,2.0,6.055913414121056e-08,0.28548678210406886,0.7848463784700889,0.0008432510290904122,,insertion_force_unavailable
+Mold master,1000.0,600.0,10.0,CAD master,Elastic modulus sensitivity,5.0,illustrative,2.0,6.055913414121056e-06,28.548678210406884,78.48463784700888,0.08432510290904122,,insertion_force_unavailable
+Mold master,1000.0,600.0,10.0,CAD master,Elastic modulus sensitivity,100.0,illustrative,2.0,0.00012111826828242113,570.9735642081378,1569.6927569401778,1.6865020581808245,,insertion_force_unavailable
